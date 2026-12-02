@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>Encuentra servicios confiables · ServiLink</title>
+
+  <!-- Configuración PWA -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1565c0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mejoras.css">
+
+  <!-- Scripts -->
+  <script src="auth.js" defer></script>
+  <script src="inicio.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-icon"></span>ServiLink
+      </a>
+
+      <nav class="primary-nav">
+        <a href="index.html">Inicio</a>
+        <a href="trabajadores.html">Trabajadores disponibles</a>
+        <a href="registro de formulario.html">Solicitar servicio</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="registro-cliente.html">Registrarme</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="s-top">
+      <div class="s-panel">
+        <span class="badge-label">SERVILINK · CUSCO</span>
+
+        <h1>Conecta con el profesional que necesitas</h1>
+
+        <p>
+          Solicita servicios para el hogar, encuentra trabajadores habilitados
+          y administra todas tus solicitudes desde una sola plataforma.
+        </p>
+
+        <div class="s-actions" style="margin-top:1.6rem">
+          <a href="registro de formulario.html" class="s-btn sun">
+            Solicitar servicio
+          </a>
+          <a href="trabajadores.html" class="s-btn outline">
+            Ver trabajadores
+          </a>
+          <a href="login.html" class="s-btn outline">
+            Ir a mi panel
+          </a>
+        </div>
+
+        <div class="s-hero-points">
+          <span>✓ Solicitudes organizadas</span>
+          <span>✓ Propuestas comparables</span>
+          <span>✓ Oficios en Cusco</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-panel" style="padding:2.5rem 0 4rem">
+      <h2>¿Cómo funciona ServiLink?</h2>
+
+      <div class="s-grid" style="margin-top:1.3rem">
+        <article class="s-card">
+          <p class="s-chip">01</p>
+          <h3>Crea tu cuenta</h3>
+          <p>
+            Usa tus datos personales y define tu contraseña.
+            Siempre iniciarás con el mismo DNI.
+          </p>
+        </article>
+
+        <article class="s-card">
+          <p class="s-chip">02</p>
+          <h3>Publica tu solicitud</h3>
+          <p>
+            Describe el servicio y recibe propuestas de personas habilitadas.
+          </p>
+        </article>
+
+        <article class="s-card">
+          <p class="s-chip">03</p>
+          <h3>Elige y evalúa</h3>
+          <p>
+            Selecciona la propuesta adecuada y califica el trabajo
+            cuando termine.
+          </p>
+        </article>
+      </div>
+
+      <p class="s-muted">
+        Prototipo funcional local. La verificación documental y la autenticación
+        reales necesitan un servidor seguro.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-wrap">
+      <a class="brand" href="index.html">ServiLink</a>
+      <p>Cusco, Perú · Prototipo académico</p>
+    </div>
+  </footer>
+
+<!-- Registrar Service Worker para funcionamiento sin conexión -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((registro) => {
+          console.log('ServiLink PWA: Service Worker registrado correctamente', registro.scope);
+        })
+        .catch((error) => {
+          console.error('ServiLink PWA: error al registrar Service Worker', error);
+        });
+    });
+  }
+</script>
+<!-- Indicador de conectividad de ServiLink -->
+<script src="./network-bundle.js" defer></script>
+</body>
+</html>

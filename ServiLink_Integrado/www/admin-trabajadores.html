@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Directorio de trabajadores de Servilink.">
+  <title>Trabajadores · Administración Servilink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-providers-api.css"><link rel="stylesheet" href="mejoras.css"><script src="auth.js"></script><script>if(!Auth.session() || Auth.session().role!=="admin") location.replace("login.html?next="+encodeURIComponent(location.pathname.split("/").pop()));</script>
+</head>
+<body data-provider-page="workers">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink<small>Administración</small></a>
+    <nav aria-label="Principal"><a href="admin.html">Resumen</a><a href="admin-solicitudes.html">Solicitudes</a><a href="admin-trabajadores.html" aria-current="page">Trabajadores</a><a href="admin-categorias.html">Categorías</a></nav>
+    <div class="me"><span class="av" aria-hidden="true">AD</span><div><span>Bienvenida</span><b>Administración</b></div></div>
+    <a class="logout" href="login.html" data-logout title="Cerrar sesión"><span>Cerrar sesión</span></a>
+  </div></header>
+  <div class="admin-back wrap"><button type="button" data-back="admin.html">← Volver a la página anterior</button></div><main id="contenido" class="wrap page-main">
+    <section class="block" aria-labelledby="t-act">
+      <div class="head"><div><div class="crumbs"><a href="admin.html">Panel</a><span aria-hidden="true">/</span><span>Trabajadores</span></div><h1 id="t-act">Directorio de trabajadores</h1><p>Consulta perfiles y suspende o reactiva el acceso a la plataforma mediante Laravel cuando sea necesario.</p></div></div>
+      <div class="directory-summary"><span class="directory-indicator" aria-hidden="true"></span><span><strong id="active-count">0 trabajadores activos</strong><small>Las cuentas suspendidas permanecen visibles para su seguimiento.</small></span></div>
+      <p class="provider-api-hint" id="provider-api-status" role="status" aria-live="polite">Conectando con Laravel…</p>
+      <div class="provider-api-toolbar"><button id="api-refresh" class="btn btn-line btn-sm" type="button">Actualizar desde Laravel</button></div>
+      <div class="tw"><table>
+        <caption>Cuentas de trabajadores en Servilink</caption>
+        <thead><tr><th scope="col">Trabajador</th><th scope="col">Oficio</th><th scope="col">Distrito</th><th scope="col">Desde</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
+        <tbody id="act-body"></tbody>
+      </table></div>
+      <div id="api-pages" class="provider-api-pager"></div>
+    </section>
+  </main>
+  <dialog id="dlg" aria-labelledby="d-name">
+    <div class="dh"><div class="who"><span class="av" id="d-av" aria-hidden="true"></span><div><h3 id="d-name"></h3><small id="d-sub"></small></div></div><div class="dialog-actions"><span class="tag" id="d-tag"></span><button class="x" id="d-x" aria-label="Cerrar">×</button></div></div>
+    <div class="db" id="d-body"></div>
+  </dialog>
+  <div id="toasts" aria-live="polite" aria-atomic="true"></div>
+  <footer><div class="wrap fw"><a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink</a><nav class="fl" aria-label="Enlaces del sitio"><a href="index.html">Inicio público</a><a href="trabajadores.html">Trabajadores</a><a href="login.html">Iniciar sesión</a></nav><p>Prototipo académico · Ingeniería Web · Proyecto Semestral · Universidad Continental</p></div></footer>
+  <script src="config.js" defer></script>
+  <script src="servilink-api.js" defer></script>
+  <script src="admin-providers-api.js" defer></script>
+</body>
+</html>

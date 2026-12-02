@@ -1,0 +1,103 @@
+/* ServiLink · complemento de postulación Laravel (sin modificar estilos existentes) */
+.sl-help { color:#416363; font-size:13px; line-height:1.5; margin:6px 0 12px; }
+.sl-referencias { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:10px; }
+.sl-ref-item { display:flex; flex-direction:column; gap:6px; border:1px solid #cfddda; border-radius:12px; padding:14px; background:#f4f8f7; }
+.sl-ref-item strong { color:#0d4744; margin-bottom:2px; }
+.sl-ref-item label { color:#164846; font-size:13px; font-weight:600; }
+.sl-ref-item input { color:#183b39; background:#fff; border:1px solid #bbd0cb; border-radius:8px; padding:10px; width:100%; font:inherit; }
+.sl-estado { color:#285a55; background:#edf7f4; border:1px solid #bcd6cd; border-radius:10px; padding:12px 14px; margin:18px 0 12px; font-size:14px; line-height:1.45; }
+.sl-estado.error { color:#8a1d12; background:#fff0ed; border-color:#f1b9b0; }
+.sl-estado.success { color:#165941; background:#e6f6ed; border-color:#a6dabc; }
+#postulacionMensaje { display:block; white-space:pre-line; line-height:1.5; margin:10px 0; }
+#postulacionEnviar:disabled { opacity:.55; cursor:not-allowed; }
+@media (max-width: 650px) { .sl-referencias { grid-template-columns:1fr; } }
+
+/* =============================================================
+   PASO 25 · Arreglo responsive del formulario de trabajadores
+   "mejoras.css" define .auth-card para el login (570 px), pero
+   esta página necesita una tarjeta más ancha para dos columnas.
+   Este archivo se carga al final para aplicar la corrección solo
+   en el formulario de postulación, sin tocar el login ni Laravel.
+   ============================================================= */
+body:has(#formPostulacion) {
+    overflow-x: hidden;
+}
+
+body:has(#formPostulacion) .auth-card {
+    width: min(100%, 880px);
+    max-width: 880px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(18px, 3.4vw, 35px);
+}
+
+#formPostulacion {
+    width: 100%;
+    min-width: 0;
+}
+
+#formPostulacion .form-grid {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#formPostulacion .form-group,
+#formPostulacion .checkbox-group,
+#formPostulacion .sl-referencias,
+#formPostulacion .sl-ref-item {
+    min-width: 0;
+    max-width: 100%;
+}
+
+#formPostulacion .form-group input,
+#formPostulacion .form-group select,
+#formPostulacion .form-group textarea,
+#formPostulacion .sl-ref-item input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Los controles para adjuntar archivos tienen un ancho mínimo
+   propio del navegador si no se fuerza min-width:0. */
+#formPostulacion input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 13px;
+}
+
+#formPostulacion input[type="file"]::file-selector-button {
+    max-width: 62%;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+#formPostulacion .checkbox-group label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#formPostulacion .sl-referencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+    body:has(#formPostulacion) .auth-card {
+        padding: 22px 16px;
+    }
+
+    #formPostulacion .form-grid,
+    #formPostulacion .sl-referencias {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #formPostulacion .full-width {
+        grid-column: 1 / -1;
+    }
+}

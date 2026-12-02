@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Crea tu cuenta de cliente en ServiLink Cusco usando la API de Laravel.">
+  <title>Crear cuenta de cliente | ServiLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+  <link rel="stylesheet" href="mejoras.css">
+  <link rel="stylesheet" href="registro-cliente-api.css">
+  <script src="config.js" defer></script>
+  <script src="servilink-api.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="registro-cliente-api.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="ServiLink, inicio"><span class="brand-icon" aria-hidden="true"></span>ServiLink</a>
+    <nav class="primary-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="login.html">Iniciar sesión</a>
+      <a href="registro-cliente.html" class="button-nav" aria-current="page">Registrarme</a>
+    </nav>
+  </div></header>
+
+  <main id="contenido" class="container auth-container">
+    <section class="card auth-card wide sl-registro-card" aria-labelledby="tituloRegistro">
+      <a class="link-btn" href="login.html">← Volver al acceso</a>
+      <div class="auth-header">
+        <p class="eyebrow">ServiLink · Cusco</p>
+        <h1 id="tituloRegistro">Crear cuenta de cliente</h1>
+        <p class="lead">Regístrate con tus datos reales para solicitar servicios o postular como trabajador después.</p>
+      </div>
+
+      <ol class="stepper" id="registroPasos" aria-label="Progreso del registro">
+        <li class="on" aria-current="step">1. Tus datos</li>
+        <li>2. Contraseña</li>
+        <li>3. Verificación</li>
+      </ol>
+      <div id="registroEstado" class="sl-info" role="status" aria-live="polite">Conectando con Laravel para consultar los distritos disponibles…</div>
+      <p id="registroError" class="field-err" role="alert" aria-live="assertive"></p>
+
+      <form id="registroDatos" class="form-grid" novalidate>
+        <div class="row2">
+          <div class="form-group"><label for="nombres">Nombres *</label><input id="nombres" name="name" type="text" autocomplete="given-name" maxlength="100" required></div>
+          <div class="form-group"><label for="apellidos">Apellidos *</label><input id="apellidos" name="last_name" type="text" autocomplete="family-name" maxlength="100" required></div>
+        </div>
+        <div class="row2">
+          <div class="form-group"><label for="dni">DNI *</label><input id="dni" name="dni" type="text" inputmode="numeric" pattern="[0-9]{8}" minlength="8" maxlength="8" placeholder="8 números" autocomplete="off" required></div>
+          <div class="form-group"><label for="nacimiento">Fecha de nacimiento *</label><input id="nacimiento" name="birthdate" type="date" required><small class="muted">Debes ser mayor de 18 años.</small></div>
+        </div>
+        <div class="row2">
+          <div class="form-group"><label for="celular">Celular *</label><input id="celular" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" pattern="9[0-9]{8}" maxlength="9" placeholder="987654321" required></div>
+          <div class="form-group"><label for="correo">Correo electrónico *</label><input id="correo" name="email" type="email" autocomplete="email" maxlength="255" required></div>
+        </div>
+        <div class="form-group"><label for="distrito">Distrito de Cusco *</label><select id="distrito" name="district_id" required disabled><option value="">Cargando distritos…</option></select></div>
+        <div class="form-group"><label for="direccion">Dirección (opcional)</label><input id="direccion" name="address" type="text" autocomplete="street-address" maxlength="255" placeholder="Calle, avenida y número"></div>
+        <button id="continuarDatos" class="button" type="submit" disabled>Continuar</button>
+      </form>
+
+      <form id="registroClave" class="form-grid sl-oculto" novalidate>
+        <div class="form-group"><label for="clave">Contraseña *</label><div class="password-wrap"><input id="clave" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo 8 caracteres"><button id="mostrarClave" type="button">Mostrar</button></div><small class="muted">Usa al menos 8 caracteres, incluyendo letras y números.</small></div>
+        <div class="form-group"><label for="claveConfirmacion">Repetir contraseña *</label><input id="claveConfirmacion" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" required></div>
+        <div class="actions"><button id="volverDatos" class="button button-secondary" type="button">← Atrás</button><button id="enviarCodigo" class="button" type="submit">Enviar código de verificación</button></div>
+      </form>
+
+      <form id="registroCodigo" class="form-grid sl-oculto" novalidate>
+        <div class="sms-box">
+          <strong>Verificación del correo</strong>
+          <p id="textoCelular">Introduce el código de seis dígitos.</p>
+          <p class="sl-codigo-demo sl-oculto" id="codigoDesarrollo"></p>
+        </div>
+        <div class="form-group"><label for="codigo">Código de 6 dígitos *</label><input id="codigo" class="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required></div>
+        <div class="actions"><button id="volverClave" class="button button-secondary" type="button">← Atrás</button><button id="registrar" class="button" type="submit">Verificar y crear cuenta</button></div>
+        <button id="reenviarCodigo" class="link-btn" type="button">Solicitar otro código</button>
+        <p class="muted sl-nota">Te enviamos un código de seis dígitos a tu correo. Si no lo ves, revisa la carpeta de spam.</p>
+      </form>
+
+      <section id="registroCompletado" class="sl-oculto sl-completado" aria-live="polite">
+        <div class="sl-exito-icono" aria-hidden="true">✓</div>
+        <h2>¡Cuenta creada en Laravel!</h2>
+        <p>Tu cuenta de cliente ya existe en la base de datos de ServiLink. Ya puedes iniciar sesión con DNI y contraseña, o completar tu postulación como trabajador. El panel del cliente se conectará a Laravel en una etapa posterior.</p>
+        <div class="sl-enlaces-resultado"><a class="button" href="login.html">Ir a iniciar sesión</a><a class="button button-secondary" href="pantallaregistro_trabajador.html">Postular como trabajador</a></div>
+        <p class="muted sl-nota">No uses todavía el panel de cliente para publicar solicitudes reales: ese módulo sigue pendiente de conexión con Laravel.</p>
+      </section>
+      <div class="auth-footer"><p class="muted">¿Ya tienes una cuenta? <a href="login.html" class="text-link">Iniciar sesión</a>.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-wrap"><a class="brand" href="index.html">ServiLink</a><p>Cusco, Perú · Conectando personas y profesionales</p></div></footer>
+</body>
+</html>

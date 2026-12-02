@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{const s=Auth.session();if(s){document.querySelectorAll('a[href="login.html"]').forEach(a=>{a.href=SL.home(s.role);a.textContent='Mi panel';});}});

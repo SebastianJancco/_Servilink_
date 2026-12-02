@@ -1,0 +1,10 @@
+/* Ajustes puntuales de integración; se conserva el diseño original del formulario. */
+#solicitudApiEstado{padding:.72rem .9rem;margin:0 0 1.25rem;border:1px solid #cce3d9;background:#edf7f2;color:#155f47;border-radius:.7rem;font-weight:600;font-size:.88rem;line-height:1.5}
+#solicitudApiEstado.is-error{background:#fff2f0;border-color:#efc4be;color:#a02523}
+#formSolicitud select:disabled{opacity:.7;cursor:not-allowed}
+#formSolicitud input[aria-invalid="true"],#formSolicitud select[aria-invalid="true"],#formSolicitud textarea[aria-invalid="true"]{border-color:#c53f36!important;box-shadow:0 0 0 1px #c53f36}
+#formSolicitud .form-row>*{min-width:0}
+#formSolicitud input, #formSolicitud textarea, #formSolicitud select{max-width:100%;box-sizing:border-box}
+#formSolicitud .form-actions button:disabled{opacity:.72;cursor:wait}
+#formSolicitud .security-box p{line-height:1.5}
+@media(max-width:640px){#formSolicitud .form-row{display:grid;grid-template-columns:1fr;gap:.7rem}}

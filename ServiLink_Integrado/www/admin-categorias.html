@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Configuración de categorías de oficios de Servilink.">
+  <title>Categorías · Administración Servilink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="mejoras.css"><script src="auth.js"></script><script>if(!Auth.session() || Auth.session().role!=="admin") location.replace("login.html?next="+encodeURIComponent(location.pathname.split("/").pop()));</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink<small>Administración</small></a>
+    <nav aria-label="Principal"><a href="admin.html">Resumen</a><a href="admin-solicitudes.html">Solicitudes</a><a href="admin-trabajadores.html">Trabajadores</a><a href="admin-categorias.html" aria-current="page">Categorías</a></nav>
+    <div class="me"><span class="av" aria-hidden="true">AD</span><div><span>Bienvenida</span><b>Administración</b></div></div>
+    <a class="logout" href="login.html" data-logout title="Cerrar sesión"><span>Cerrar sesión</span></a>
+  </div></header>
+  <div class="admin-back wrap"><button type="button" data-back="admin.html">← Volver a la página anterior</button></div><main id="contenido" class="wrap page-main">
+    <section class="block categories-page" aria-labelledby="t-cat">
+      <div class="head"><div><div class="crumbs"><a href="admin.html">Panel</a><span aria-hidden="true">/</span><span>Categorías</span></div><h1 id="t-cat">Categorías de oficios</h1><p>Elige qué especialidades pueden recibir nuevas postulaciones. Desactivar un oficio no afecta a los trabajadores que ya están activos.</p></div></div>
+      <div class="category-summary"><span class="category-summary-number" id="category-count">0/0</span><span><strong>Oficios habilitados</strong><small>Los cambios se guardan automáticamente en este navegador.</small></span></div>
+      <div class="category-grid" id="cats" aria-label="Categorías de oficios"></div>
+      <p class="category-footnote">Los oficios desactivados no estarán disponibles para nuevas solicitudes de trabajadores.</p>
+    </section>
+  </main>
+  <div id="toasts" aria-live="polite" aria-atomic="true"></div>
+  <footer><div class="wrap fw"><a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink</a><nav class="fl" aria-label="Enlaces del sitio"><a href="index.html">Inicio público</a><a href="trabajadores.html">Trabajadores</a><a href="login.html">Iniciar sesión</a></nav><p>Prototipo académico · Ingeniería Web · Proyecto Semestral · Universidad Continental</p></div></footer>
+  <script src="admin.js" defer></script>
+</body>
+</html>

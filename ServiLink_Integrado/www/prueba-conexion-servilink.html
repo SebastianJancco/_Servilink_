@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico de conexión | ServiLink</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f6f4; color: #102a30; }
+    header { background: #0c3f46; color: white; padding: 22px max(20px, calc((100vw - 780px)/2)); }
+    main { max-width: 800px; margin: 34px auto; padding: 0 20px; }
+    .panel { background: white; border: 1px solid #d5deda; border-radius: 16px; padding: 24px; box-shadow: 0 12px 28px -25px #102a30; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    h2 { margin-top: 0; font-size: 21px; }
+    p { line-height: 1.55; }
+    .muted { color: #566c70; }
+    .result { padding: 16px 0; border-top: 1px solid #e7edeb; }
+    .result b { display: block; margin-bottom: 5px; }
+    .pending { color: #476073; }
+    .ok { color: #12673e; }
+    .bad { color: #a32020; }
+    .detail { font-size: 14px; overflow-wrap: anywhere; white-space: pre-wrap; margin-top: 5px; }
+    button { margin-top: 20px; background: #f5b83d; color: #2a1e00; border: 0; border-radius: 9px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+    code { background: #e9eeee; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header><strong>ServiLink · Comprobación de conexión</strong></header>
+  <main>
+    <section class="panel">
+      <h1>Frontend ↔ Backend</h1>
+      <p class="muted">Esta página solo realiza consultas de lectura a Laravel. No modifica usuarios, solicitudes ni la base de datos.</p>
+      <p>Frontend: <code id="front"></code><br>API: <code>http://127.0.0.1:8000/api</code></p>
+      <h2>Resultados</h2>
+      <div id="tests" aria-live="polite"></div>
+      <button id="retry" type="button">Volver a comprobar</button>
+      <p class="muted">Si todo aparece en verde, la conexión entre la web y la API funciona. Eso no significa que el login y las solicitudes ya estén integrados: se conectarán a continuación.</p>
+    </section>
+  </main>
+<script>
+  document.getElementById('front').textContent = location.origin;
+  const tests = [
+    ['Distritos', '/districts'],
+    ['Categorías', '/categories'],
+    ['Trabajadores públicos', '/providers']
+  ];
+  async function check() {
+    const target = document.getElementById('tests');
+    target.replaceChildren();
+    await Promise.all(tests.map(async ([name, path]) => {
+      const item = document.createElement('div');
+      item.className = 'result';
+      const title = document.createElement('b');
+      title.textContent = name;
+      const status = document.createElement('span');
+      status.className = 'pending';
+      status.textContent = 'Consultando…';
+      const detail = document.createElement('div');
+      detail.className = 'detail muted';
+      item.append(title, status, detail);
+      target.append(item);
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api' + path, {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        let records = null;
+        if (Array.isArray(data)) records = data.length;
+        else if (data && Array.isArray(data.data)) records = data.data.length;
+        status.className = 'ok';
+        status.textContent = '✓ Conexión exitosa';
+        detail.textContent = records === null ? 'La API devolvió JSON válido.' : `${records} registro(s) recibidos en esta consulta.`;
+      } catch (err) {
+        status.className = 'bad';
+        status.textContent = '✕ No se pudo consultar';
+        detail.textContent = String(err.message || err) + '. Verifica Laravel en el puerto 8000. Si la API funciona por separado, puede ser un problema de CORS.';
+      }
+    }));
+  }
+  document.getElementById('retry').addEventListener('click', check);
+  check();
+</script>
+</body>
+</html>
