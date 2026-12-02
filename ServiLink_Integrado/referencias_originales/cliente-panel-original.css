@@ -1,0 +1,629 @@
+/* =========================================================
+   SERVILINK - ESTILOS GENERALES
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIABLES
+   ========================================================= */
+
+:root {
+    --bg: #FFFFFF;
+    --soft: #F2F5F2;
+    --surface: #FFFFFF;
+
+    --ink: #102A30;
+    --muted: #4D6469;
+    --line: #D5DEDA;
+
+    --brand: #0E4F57;
+    --brand-ink: #FFFFFF;
+
+    --sun: #F5B83D;
+    --sun-ink: #2A1E00;
+
+    --hot: #D8442A;
+    --hot-bg: #FDE9E4;
+
+    --ok: #1C7A4B;
+    --ok-bg: #E1F3E9;
+
+    --plan: #2F5DA8;
+    --plan-bg: #E4ECF8;
+
+    --hero: #0C3F46;
+    --hero-ink: #EAF4F1;
+
+    --shadow:
+        0 1px 0 rgba(16, 42, 48, .06),
+        0 14px 30px -18px rgba(16, 42, 48, .35);
+
+    --font-display:
+        "Bricolage Grotesque",
+        system-ui,
+        -apple-system,
+        sans-serif;
+
+    --font-body:
+        "Figtree",
+        system-ui,
+        -apple-system,
+        sans-serif;
+}
+
+
+/* =========================================================
+   2. RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--soft);
+
+    color: var(--ink);
+
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =========================================================
+   3. TIPOGRAFÍA
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+
+    color: var(--ink);
+
+    line-height: 1.08;
+
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-weight: 800;
+}
+
+h2 {
+    font-weight: 800;
+}
+
+h3 {
+    font-weight: 700;
+}
+
+p {
+    color: var(--ink);
+}
+
+
+/* =========================================================
+   4. CONTENEDOR GENERAL
+   ========================================================= */
+
+.wrap {
+    width: min(1160px, 100% - 2.5rem);
+
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   5. ACCESIBILIDAD
+   ========================================================= */
+
+:focus-visible {
+    outline: 3px solid var(--sun);
+
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: absolute;
+
+    top: -120px;
+    left: 1.25rem;
+
+    z-index: 1000;
+
+    padding: 0.75rem 1.25rem;
+
+    background-color: var(--sun);
+
+    color: var(--sun-ink);
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+
+/* =========================================================
+   6. HEADER
+   ========================================================= */
+
+.site-header {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+
+    background-color: var(--hero);
+
+    color: var(--hero-ink);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-inner {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    padding-block: 0.8rem;
+}
+
+
+/* =========================================================
+   7. LOGO SERVILINK
+   ========================================================= */
+
+.brand {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.65rem;
+
+    flex-shrink: 0;
+
+    color: var(--hero-ink);
+
+    font-family: var(--font-display);
+
+    font-size: 1.45rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.02em;
+
+    text-decoration: none;
+}
+
+
+/* Icono de dos eslabones */
+
+.brand-icon {
+    position: relative;
+
+    width: 34px;
+    height: 20px;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+}
+
+.brand-icon::before,
+.brand-icon::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    width: 22px;
+    height: 20px;
+
+    border: 4px solid var(--sun);
+
+    border-radius: 12px;
+
+    box-sizing: border-box;
+}
+
+.brand-icon::before {
+    left: 0;
+
+    border-color: var(--sun);
+
+    z-index: 1;
+}
+
+.brand-icon::after {
+    right: 0;
+
+    border-color: #FFFFFF;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   8. NAVEGACIÓN
+   ========================================================= */
+
+.primary-nav {
+    margin-left: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.4rem;
+
+    flex-wrap: wrap;
+}
+
+.primary-nav a {
+    padding: 0.5rem 0.85rem;
+
+    color: var(--hero-ink);
+
+    border-radius: 999px;
+
+    font-size: 0.95rem;
+
+    font-weight: 500;
+
+    opacity: 0.85;
+
+    text-decoration: none;
+
+    transition:
+        background 0.15s ease,
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+
+.primary-nav a:hover {
+    background-color:
+        rgba(255, 255, 255, 0.10);
+
+    opacity: 1;
+}
+
+.primary-nav a[aria-current="page"] {
+    background-color:
+        rgba(255, 255, 255, 0.15);
+
+    opacity: 1;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   9. BOTONES
+   ========================================================= */
+
+.button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0.8rem 1.3rem;
+
+    background-color: var(--brand);
+
+    color: var(--brand-ink);
+
+    border: none;
+
+    border-radius: 16px;
+
+    font-family: var(--font-body);
+
+    font-size: 0.95rem;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.18s ease,
+        filter 0.18s ease;
+}
+
+.button:hover,
+.button:focus {
+    transform: translateY(-2px);
+
+    filter: brightness(1.08);
+}
+
+.button:disabled {
+    opacity: 0.55;
+
+    cursor: default;
+
+    transform: none;
+
+    filter: none;
+}
+
+
+/* Botón secundario */
+
+.button-secondary {
+    background-color: transparent;
+
+    color: var(--ink);
+
+    border: 1px solid var(--line);
+}
+
+.button-secondary:hover {
+    background-color: var(--surface);
+}
+
+
+/* =========================================================
+   10. ETIQUETAS DE ESTADO
+   ========================================================= */
+
+.tag {
+    width: fit-content;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 0.5rem;
+
+    padding: 0.32rem 0.8rem;
+
+    border-radius: 999px;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    line-height: 1;
+}
+
+.tag::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+
+/* Urgente */
+
+.tag-hot {
+    background-color: var(--hot-bg);
+
+    color: var(--hot);
+}
+
+.tag-hot::before {
+    background-color: var(--hot);
+}
+
+
+/* Verificado / Correcto */
+
+.tag-ok {
+    background-color: var(--ok-bg);
+
+    color: var(--ok);
+}
+
+.tag-ok::before {
+    background-color: var(--ok);
+}
+
+
+/* Programado */
+
+.tag-plan {
+    background-color: var(--plan-bg);
+
+    color: var(--plan);
+}
+
+.tag-plan::before {
+    background-color: var(--plan);
+}
+
+
+/* =========================================================
+   11. TARJETA GENERAL
+   ========================================================= */
+
+.card {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0.9rem;
+
+    padding: 1.7rem;
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    border-color: var(--brand);
+}
+
+
+/* =========================================================
+   12. INPUTS GENERALES
+   ========================================================= */
+
+input,
+select,
+textarea {
+    font-family: var(--font-body);
+}
+
+textarea {
+    color: var(--ink);
+
+    background-color: var(--surface);
+
+    border: 1px solid var(--line);
+
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--brand);
+}
+
+
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
+
+.site-footer {
+    margin-top: auto;
+
+    padding: 2.2rem 0;
+
+    background-color: var(--hero);
+
+    color: #9FBFBA;
+
+    border-top:
+        1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-wrap {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 1.25rem;
+}
+
+.footer-wrap p {
+    margin: 0;
+
+    color: #9FBFBA;
+
+    font-size: 0.95rem;
+}
+
+
+/* =========================================================
+   14. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .header-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .primary-nav {
+        width: 100%;
+
+        margin-left: 0;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .wrap {
+        width: min(
+            100% - 1.5rem,
+            1160px
+        );
+    }
+
+    .primary-nav {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .primary-nav a {
+        width: 100%;
+    }
+
+    .footer-wrap {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}

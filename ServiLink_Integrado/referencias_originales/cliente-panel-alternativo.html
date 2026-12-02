@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiLink - Panel de Cliente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos complementarios para la vista de tablas y tarjetas */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table.custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background-color: var(--blanco);
+        }
+
+        table.custom-table th {
+            background-color: #f0f5f4;
+            color: var(--verde-principal);
+            font-weight: 700;
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 2px solid var(--borde-input);
+        }
+
+        table.custom-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--borde-input);
+            color: var(--texto-oscuro);
+        }
+
+        table.custom-table a {
+            color: var(--verde-principal);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        .btn-action {
+            background-color: var(--verde-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--verde-oscuro);
+        }
+
+        .publication-card {
+            border: 1px solid var(--borde-input);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            background-color: #fafcfc;
+        }
+
+        .meta-info {
+            font-size: 13px;
+            color: var(--texto-gris);
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="top-header">
+        <a href="#" class="logo-brand">
+            <span class="logo-dot"></span>
+            ServiLink
+        </a>
+        <div style="font-size: 14px; font-weight: 600; text-align: right;">
+            Usuario: <strong>Juan Carlos (Cliente)</strong> <br>
+            <span style="font-size: 12px; opacity: 0.8;">Ubicación: Cusco Metropolitano</span>
+        </div>
+    </header>
+
+    <main style="width: 100%; max-width: 850px;">
+
+        <!-- FORMULARIO: PUBLICAR SERVICIO -->
+        <div class="auth-card" id="publicar-servicio">
+            <div class="form-title">
+                <h2>Publicar una Nueva Solicitud de Servicio</h2>
+                <p>Describe tu necesidad para conectar con prestadores de servicio verificados en Cusco.</p>
+            </div>
+
+            <!-- Punto de enganche Backend: /guardar-solicitud -->
+            <form action="/guardar-solicitud" method="POST" enctype="multipart/form-data">
+                
+                <div class="section-subtitle">1. Información del Servicio</div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="titulo_servicio">Título de la tarea o trabajo *</label>
+                        <input type="text" id="titulo_servicio" name="titulo_servicio" placeholder="Ej. Reparar caño de cocina / Pintar fachada / Armar mueble" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoría del servicio *</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">-- Seleccionar Categoría --</option>
+                            <option value="gasfiteria">Gasfitería / Plomería</option>
+                            <option value="electricidad">Electricidad e Instalaciones</option>
+                            <option value="pintura">Pintura y Acabados</option>
+                            <option value="carpinteria">Carpintería y Muebles</option>
+                            <option value="clases">Clases de Refuerzo</option>
+                            <option value="mascotas">Cuidado de Mascotas</option>
+                            <option value="otros">Otros Trabajos Pequeños</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="zona_cusco">Zona / Distrito en Cusco Metropolitano *</label>
+                        <select id="zona_cusco" name="zona_cusco" required>
+                            <option value="">-- Seleccionar Distrito --</option>
+                            <option value="cusco-centro">Cusco Centro</option>
+                            <option value="wanchaq">Wanchaq</option>
+                            <option value="san-sebastian">San Sebastián</option>
+                            <option value="san-jeronimo">San Jerónimo</option>
+                            <option value="santiago">Santiago</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="descripcion">Descripción detallada del requerimiento *</label>
+                        <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe qué ayuda necesitas, detalles del problema o especificaciones..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="section-subtitle">2. Presupuesto, Fecha y Fotos</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fecha_deseada">Fecha deseada para la realización *</label>
+                        <input type="date" id="fecha_deseada" name="fecha_deseada" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="presupuesto_referencial">Presupuesto Referencial (S/ - Opcional)</label>
+                        <input type="number" id="presupuesto_referencial" name="presupuesto_referencial" min="0" placeholder="Ej. 80.00">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="fotos_referencia">Adjuntar fotos del problema o referencia (Opcional)</label>
+                        <input type="file" id="fotos_referencia" name="fotos_referencia[]" accept="image/*" multiple>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit btn-submit-secondary">Publicar Solicitud en ServiLink</button>
+            </form>
+        </div>
+
+        <!-- SECCIÓN: SOLICITUDES PUBLICADAS Y POSTULANTES -->
+        <div class="auth-card" id="solicitudes-publicadas">
+            <div class="form-title">
+                <h2>Mis Solicitudes Publicadas y Postulaciones Recibidas</h2>
+                <p>Evalúa las propuestas de los técnicos y elige al mejor candidato.</p>
+            </div>
+
+            <!-- Publicación (Estructura lista para iterar desde la BD) -->
+            <div class="publication-card">
+                <h3 style="color: var(--verde-principal); font-size: 18px;">Solicitud #001: Reparación de fuga en caño de cocina</h3>
+                
+                <div class="meta-info">
+                    <span><strong>Ubicación:</strong> Wanchaq</span>
+                    <span><strong>Fecha deseada:</strong> 12/10/2026</span>
+                    <span><strong>Presupuesto ref.:</strong> S/ 50.00</span>
+                    <span><strong>Estado:</strong> Recibiendo postulaciones</span>
+                </div>
+
+                <h4 style="font-size: 15px; color: var(--texto-oscuro); margin-bottom: 8px;">Prestadores Postulados (2)</h4>
+                
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Prestador / Técnico</th>
+                                <th>Propuesta de Precio</th>
+                                <th>Mensaje / Detalle</th>
+                                <th>Perfil / Experiencia</th>
+                                <th>Selección</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Ejemplo de fila para recorrer en backend -->
+                            <tr>
+                                <td>
+                                    <strong>Mario Condori</strong><br>
+                                    <small style="color: var(--texto-gris);">Gasfítero técnico</small>
+                                </td>
+                                <td><strong>S/ 45.00</strong></td>
+                                <td>Puedo asistir mañana por la mañana con mis herramientas.</td>
+                                <td><a href="#perfil-prestador">Ver Perfil y Trabajos</a></td>
+                                <td>
+                                    <!-- Punto de enganche JS / Backend para seleccionar prestador -->
+                                    <button class="btn-action" onclick="alert('Has seleccionado a Mario Condori para coordinar el servicio.')">
+                                        Elegir Prestador
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Servicios Rápidos Cusco</strong>
+                                </td>
+                                <td><strong>S/ 50.00</strong></td>
+                                <td>Disponible de inmediato, cuento con repuestos de grifería.</td>
+                                <td><a href="#perfil-prestador">Ver Perfil y Trabajos</a></td>
+                                <td>
+                                    <button class="btn-action" onclick="alert('Has seleccionado a Servicios Rápidos Cusco para coordinar el servicio.')">
+                                        Elegir Prestador
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="seccion-prestador">
+  <h2>¿Quieres ofrecer tus servicios en ServiLink?</h2>
+  <p>Conviértete en un prestador verificado y comienza a recibir solicitudes de trabajo directamente en tu cuenta.</p>
+  
+  <a href="pantallaregistro_trabajador.html" class="btn-prestador">REGISTAR COMO PRESTADOR VERIFICADO</a>
+</div>
+
+    </main>
+
+    <footer style="text-align: center; padding: 20px; font-size: 13px; color: var(--texto-gris);">
+        <p>&copy; 2026 ServiLink - Proyecto de Ingeniería Web. Cusco, Perú.</p>
+    </footer>
+
+</body>
+</html>

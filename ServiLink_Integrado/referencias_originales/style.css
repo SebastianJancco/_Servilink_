@@ -1,0 +1,239 @@
+:root {
+    --verde-principal: #0d4744;
+    --verde-oscuro: #0a3b3a;
+    --amarillo-acento: #f3b338;
+    --fondo-claro: #f4f7f6;
+    --texto-oscuro: #1c2a29;
+    --texto-gris: #5a6e6c;
+    --blanco: #ffffff;
+    --borde-input: #d1dddc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--verde-principal);
+    color: var(--texto-oscuro);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 30px 15px;
+}
+
+header.top-header {
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: var(--blanco);
+}
+
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+.logo-dot {
+    width: 28px;
+    height: 28px;
+    background-color: var(--amarillo-acento);
+    border-radius: 50%;
+}
+
+.auth-card {
+    background-color: var(--blanco);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 800px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    margin-bottom: 30px;
+}
+
+.form-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-title h2 {
+    color: var(--verde-principal);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.form-title p {
+    color: var(--texto-gris);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.section-subtitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--verde-principal);
+    border-bottom: 2px solid #eef3f2;
+    padding-bottom: 6px;
+    margin: 22px 0 16px 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    padding: 11px 13px;
+    border: 1px solid var(--borde-input);
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #fbfdfd;
+    outline: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.checkbox-group label {
+    font-size: 13px;
+    color: var(--texto-oscuro);
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--verde-principal);
+    color: var(--blanco);
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--verde-oscuro);
+}
+
+.btn-submit-secondary {
+    background-color: var(--amarillo-acento);
+    color: var(--texto-oscuro);
+}
+
+.btn-submit-secondary:hover {
+    background-color: #e0a32e;
+}
+
+.switch-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--texto-gris);
+}
+
+.switch-link a {
+    color: var(--verde-principal);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .full-width { grid-column: span 1; }
+}
+/* Estilos para el texto de la sección para que sea legible sobre fondo oscuro */
+.seccion-prestador h2,
+.seccion-prestador p {
+  color: #ffffff; /* Texto blanco para mayor contraste */
+}
+
+/* Estilo del botón */
+.btn-prestador {
+  display: inline-block;
+  padding: 10px 22px;
+  background-color: #28a745; /* Verde llamativo (puedes cambiarlo por el color primario de tu marca) */
+  color: #ffffff !important;   /* Texto blanco */
+  font-weight: bold;
+  text-decoration: none;      /* Quita el subrayado azul por defecto */
+  border-radius: 6px;         /* Bordes redondeados */
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Efecto al pasar el mouse por encima (Hover) */
+.btn-prestador:hover {
+  background-color: #218838; /* Color un poco más oscuro al pasar el cursor */
+  transform: translateY(-2px); /* Pequeño efecto de elevación */
+  color: #ffffff !important;
+}
+/* Color del título y texto en blanco para que resalten sobre el fondo verde oscuro */
+.seccion-prestador h2,
+.seccion-prestador p {
+  color: #ffffff !important;
+}
+
+/* Botón amarillo con letras blancas */
+.btn-prestador {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #e5a024; /* Color amarillo similar al de tu botón principal */
+  color: #ffffff !important;   /* Letras en color blanco */
+  font-weight: bold;
+  text-decoration: none;      /* Quita el subrayado azul */
+  border-radius: 8px;         /* Bordes redondeados */
+  margin-top: 15px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Efecto al pasar el cursor (Hover) */
+.btn-prestador:hover {
+  background-color: #c98b1d; /* Amarillo un poco más oscuro al pasar el mouse */
+  color: #ffffff !important;
+  transform: translateY(-2px);
+}

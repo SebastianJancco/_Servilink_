@@ -1,0 +1,726 @@
+/* =========================================================
+   PANEL DEL CLIENTE - SERVILINK
+   ========================================================= */
+
+.cliente-hero {
+    background: var(--hero);
+    color: white;
+    padding: 4rem 0;
+}
+
+.cliente-hero-grid {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.cliente-etiqueta,
+.titulo-pequeno {
+    color: var(--brand);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.cliente-hero .cliente-etiqueta {
+    color: var(--sun);
+}
+
+.cliente-hero h1 {
+    color: white;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin: .5rem 0 1rem;
+}
+
+.cliente-hero h1 span {
+    background:
+        linear-gradient(
+            transparent 65%,
+            var(--sun) 65% 92%,
+            transparent 92%
+        );
+}
+
+.cliente-hero p {
+    color: #bfd7d2;
+    max-width: 650px;
+    font-size: 1.08rem;
+}
+
+.cliente-hero-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.8rem;
+}
+
+.boton-amarillo {
+    background: var(--sun);
+    color: var(--sun-ink);
+}
+
+.boton-claro {
+    background: rgba(255,255,255,.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+
+/* ACTIVIDAD */
+
+.actividad-card {
+    padding: 1.5rem;
+
+    background: rgba(255,255,255,.08);
+
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 22px;
+}
+
+.actividad-card h2 {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.actividad-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: .9rem;
+
+    margin-top: .6rem;
+
+    background: rgba(255,255,255,.07);
+
+    border-radius: 14px;
+}
+
+.actividad-item strong {
+    color: var(--sun);
+    font-size: 1.5rem;
+}
+
+.actividad-item span {
+    color: white;
+    font-size: .85rem;
+}
+
+
+/* ACCESOS */
+
+.accesos {
+    padding-top: 3.5rem;
+}
+
+.accesos h2 {
+    margin: .3rem 0 1.5rem;
+}
+
+.accesos-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.acceso-card {
+    display: flex;
+    gap: 1rem;
+
+    min-height: 150px;
+
+    padding: 1.3rem;
+
+    background: white;
+
+    color: var(--ink);
+
+    text-decoration: none;
+
+    border: 1px solid var(--line);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+
+    transition: .2s;
+}
+
+.acceso-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--brand);
+}
+
+.acceso-icono {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--plan-bg);
+
+    color: var(--brand);
+
+    border-radius: 13px;
+
+    font-weight: 800;
+}
+
+.acceso-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: .4rem;
+}
+
+.acceso-card p {
+    color: var(--muted);
+    font-size: .87rem;
+    line-height: 1.45;
+}
+
+
+/* LAYOUT */
+
+.panel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 320px;
+
+    gap: 1.5rem;
+
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+}
+
+.panel-principal,
+.panel-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.panel-card,
+.perfil-card,
+.config-card {
+    background: white;
+
+    padding: 1.6rem;
+
+    border: 1px solid var(--line);
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+.panel-titulo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    margin-bottom: 1.2rem;
+}
+
+.panel-titulo h2 {
+    font-size: 1.7rem;
+    margin-top: .3rem;
+}
+
+.panel-titulo p:last-child {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.boton-pequeno {
+    padding: .65rem 1rem;
+    font-size: .85rem;
+    border-radius: 13px;
+}
+
+
+/* SOLICITUD */
+
+.solicitud-item {
+    padding: 1.3rem 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.solicitud-item:last-child {
+    border-bottom: none;
+}
+
+.solicitud-superior {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: .8rem;
+
+    color: var(--muted);
+
+    font-size: .82rem;
+}
+
+.solicitud-item > p {
+    color: var(--muted);
+    margin-top: .5rem;
+}
+
+.datos-solicitud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1rem;
+
+    margin: 1rem 0;
+    padding: .9rem 0;
+
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+}
+
+.datos-solicitud div {
+    display: flex;
+    flex-direction: column;
+}
+
+.datos-solicitud small {
+    color: var(--muted);
+    font-size: .67rem;
+}
+
+.datos-solicitud strong {
+    font-size: .9rem;
+}
+
+.acciones-solicitud {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.boton-texto {
+    background: none;
+    border: none;
+
+    color: var(--brand);
+
+    font: inherit;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* POSTULACIONES */
+
+.postulacion {
+    display: grid;
+    grid-template-columns: 1fr auto;
+
+    gap: 1rem;
+
+    padding: 1.2rem;
+
+    margin-top: 1rem;
+
+    background: #fafcfb;
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+.trabajador-info {
+    display: flex;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--brand);
+    color: white;
+
+    border-radius: 16px;
+
+    font-weight: 800;
+}
+
+.trabajador-nombre {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: .7rem;
+}
+
+.especialidad {
+    display: block;
+
+    color: var(--brand);
+
+    margin: .3rem 0;
+}
+
+.trabajador-info p {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.precio {
+    text-align: right;
+}
+
+.precio small {
+    display: block;
+    color: var(--muted);
+}
+
+.precio strong {
+    color: var(--brand);
+    font-size: 1.3rem;
+}
+
+.postulacion-botones {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: flex-end;
+
+    gap: .7rem;
+
+    padding-top: .8rem;
+
+    border-top: 1px solid var(--line);
+}
+
+
+/* HISTORIAL */
+
+.historial-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    padding: 1rem 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.historial-item:last-child {
+    border: none;
+}
+
+.historial-item h3 {
+    margin: .5rem 0 .2rem;
+}
+
+.historial-item p {
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+.historial-item a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.calificado {
+    color: #c78600;
+}
+
+
+/* CALIFICACIÓN */
+
+.calificacion {
+    margin-top: 1.2rem;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+}
+
+.calificacion p {
+    color: var(--muted);
+}
+
+.estrellas {
+    display: flex;
+}
+
+.estrellas button {
+    background: none;
+    border: none;
+
+    color: var(--line);
+
+    font-size: 2rem;
+
+    cursor: pointer;
+}
+
+.estrellas button.seleccionada {
+    color: var(--sun);
+}
+
+.calificacion textarea {
+    width: 100%;
+
+    padding: 1rem;
+
+    font: inherit;
+
+    resize: vertical;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+
+/* PERFIL */
+
+.perfil-card {
+    text-align: center;
+}
+
+.perfil-avatar {
+    width: 80px;
+    height: 80px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 1rem;
+
+    background: var(--brand);
+    color: white;
+
+    border-radius: 24px;
+
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.perfil-card > p {
+    color: var(--muted);
+}
+
+.perfil-datos {
+    margin: 1.3rem 0;
+
+    text-align: left;
+}
+
+.perfil-datos div {
+    display: flex;
+    flex-direction: column;
+
+    padding: .65rem 0;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.perfil-datos small {
+    color: var(--muted);
+}
+
+.perfil-datos strong {
+    font-size: .9rem;
+}
+
+.boton-perfil {
+    width: 100%;
+}
+
+
+/* CONFIGURACIÓN */
+
+.config-card h3 {
+    margin-bottom: .5rem;
+}
+
+.config-card a {
+    display: flex;
+    justify-content: space-between;
+
+    padding: .8rem 0;
+
+    color: var(--ink);
+
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.config-card a:last-child {
+    border: none;
+}
+
+.config-card a:hover {
+    color: var(--brand);
+}
+
+
+/* CONVERTIRSE EN TRABAJADOR */
+
+.convertir-card {
+    padding: 1.6rem;
+
+    background: var(--sun);
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadow);
+}
+
+.convertir-card > span {
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+.convertir-card h2 {
+    color: var(--sun-ink);
+
+    font-size: 1.45rem;
+
+    margin: .6rem 0;
+}
+
+.convertir-card p {
+    color: rgba(42,30,0,.8);
+
+    font-size: .9rem;
+
+    margin-bottom: 1rem;
+}
+
+.convertir-card .button {
+    width: 100%;
+
+    background: var(--hero);
+
+    color: white;
+}
+
+
+/* CERRAR SESIÓN */
+
+.cliente-cerrar {
+    padding: .55rem 1rem;
+
+    border: none;
+    border-radius: 999px;
+
+    background: var(--sun);
+    color: var(--sun-ink);
+
+    font: 600 .9rem var(--font-body);
+
+    cursor: pointer;
+}
+
+
+/* TOAST */
+
+.mensaje-toast {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    padding: .9rem 1.2rem;
+
+    max-width: 350px;
+
+    background: var(--hero);
+    color: white;
+
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition: .2s;
+
+    pointer-events: none;
+
+    z-index: 300;
+}
+
+.mensaje-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .cliente-hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .accesos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .accesos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .datos-solicitud {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .postulacion {
+        grid-template-columns: 1fr;
+    }
+
+    .precio {
+        text-align: left;
+    }
+
+    .postulacion-botones {
+        justify-content: flex-start;
+    }
+
+    .panel-titulo,
+    .historial-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cliente-hero-botones {
+        flex-direction: column;
+    }
+
+    .cliente-hero-botones .button {
+        width: 100%;
+    }
+
+}

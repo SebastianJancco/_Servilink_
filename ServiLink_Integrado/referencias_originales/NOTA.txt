@@ -1,0 +1,1 @@
+Archivos originales proporcionados como referencia y respaldo. No son parte del flujo integrado. Para ejecutar la versión funcional utiliza index.html de la carpeta principal.

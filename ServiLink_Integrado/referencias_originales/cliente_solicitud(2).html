@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Panel del Cliente | Servilink</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Figtree:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS general de Servilink -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- CSS exclusivo de tu pantalla -->
+    <link rel="stylesheet" href="cliente-panel.css">
+
+    <script src="cliente-panel.js" defer></script>
+</head>
+
+
+<body>
+
+    <a class="skip-link" href="#contenido">
+        Saltar al contenido principal
+    </a>
+
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <div class="wrap header-inner">
+
+            <a class="brand" href="index.html">
+                <span class="brand-icon"></span>
+                Servilink
+            </a>
+
+            <nav class="primary-nav">
+
+                <a href="index.html">
+                    Inicio
+                </a>
+
+                <a href="cliente_solicitud.html" aria-current="page">
+                    Mi panel
+                </a>
+
+                <a href="registro de formulario.html">
+                    Publicar solicitud
+                </a>
+
+                <a href="#mis-solicitudes">
+                    Mis solicitudes
+                </a>
+
+                <a href="#postulaciones">
+                    Postulaciones
+                </a>
+
+                <button id="btnCerrarSesion" class="cliente-cerrar">
+                    Cerrar sesión
+                </button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main id="contenido">
+
+
+        <!-- BIENVENIDA -->
+        <section class="cliente-hero">
+
+            <div class="wrap cliente-hero-grid">
+
+                <div>
+
+                    <span class="cliente-etiqueta">
+                        PANEL DEL CLIENTE
+                    </span>
+
+                    <h1>
+                        Bienvenido,
+                        <span id="nombreCliente">
+                            Cliente
+                        </span>
+                    </h1>
+
+                    <p>
+                        Gestiona tus solicitudes, revisa las propuestas
+                        de los trabajadores y encuentra el servicio que
+                        necesitas en Cusco.
+                    </p>
+
+
+                    <div class="cliente-hero-botones">
+
+                        <a
+                            href="registro de formulario.html"
+                            class="button boton-amarillo"
+                        >
+                            + Publicar solicitud
+                        </a>
+
+                        <a
+                            href="#mis-solicitudes"
+                            class="button boton-claro"
+                        >
+                            Ver mis solicitudes
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVIDAD -->
+                <aside class="actividad-card">
+
+                    <h2>Tu actividad</h2>
+
+                    <div class="actividad-item">
+                        <strong>3</strong>
+                        <span>Solicitudes activas</span>
+                    </div>
+
+                    <div class="actividad-item">
+                        <strong>5</strong>
+                        <span>Postulaciones recibidas</span>
+                    </div>
+
+                    <div class="actividad-item">
+                        <strong>2</strong>
+                        <span>Servicios completados</span>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ACCESOS RÁPIDOS -->
+        <section class="wrap accesos">
+
+            <p class="titulo-pequeno">
+                ACCESOS RÁPIDOS
+            </p>
+
+            <h2>¿Qué deseas hacer?</h2>
+
+
+            <div class="accesos-grid">
+
+                <a
+                    href="registro de formulario.html"
+                    class="acceso-card"
+                >
+                    <span class="acceso-icono">+</span>
+
+                    <div>
+                        <h3>Publicar solicitud</h3>
+
+                        <p>
+                            Describe el servicio que necesitas
+                            y recibe propuestas.
+                        </p>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#mis-solicitudes"
+                    class="acceso-card"
+                >
+                    <span class="acceso-icono">01</span>
+
+                    <div>
+                        <h3>Mis solicitudes</h3>
+
+                        <p>
+                            Revisa todos los servicios
+                            que has publicado.
+                        </p>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#postulaciones"
+                    class="acceso-card"
+                >
+                    <span class="acceso-icono">02</span>
+
+                    <div>
+                        <h3>Postulaciones recibidas</h3>
+
+                        <p>
+                            Revisa y compara las propuestas
+                            de los trabajadores.
+                        </p>
+                    </div>
+                </a>
+
+
+                <a
+                    href="#calificar"
+                    class="acceso-card"
+                >
+                    <span class="acceso-icono">★</span>
+
+                    <div>
+                        <h3>Calificar servicio</h3>
+
+                        <p>
+                            Evalúa a los trabajadores
+                            que contrataste.
+                        </p>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <div class="wrap panel-layout">
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <div class="panel-principal">
+
+
+                <!-- MIS SOLICITUDES -->
+                <section
+                    class="panel-card"
+                    id="mis-solicitudes"
+                >
+
+                    <div class="panel-titulo">
+
+                        <div>
+
+                            <p class="titulo-pequeno">
+                                MIS SOLICITUDES
+                            </p>
+
+                            <h2>
+                                Servicios publicados
+                            </h2>
+
+                        </div>
+
+
+                        <a
+                            href="registro de formulario.html"
+                            class="button boton-pequeno"
+                        >
+                            + Nueva solicitud
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- SOLICITUD 1 -->
+                    <article class="solicitud-item">
+
+                        <div class="solicitud-superior">
+
+                            <span class="tag tag-hot">
+                                Urgente
+                            </span>
+
+                            <span>
+                                Wanchaq
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Reparación de fuga en caño de cocina
+                        </h3>
+
+                        <p>
+                            Se requiere gasfitero para revisar una
+                            fuga debajo del lavadero de cocina.
+                        </p>
+
+
+                        <div class="datos-solicitud">
+
+                            <div>
+                                <small>PUBLICADO</small>
+                                <strong>Hace 30 min</strong>
+                            </div>
+
+                            <div>
+                                <small>POSTULACIONES</small>
+                                <strong>3</strong>
+                            </div>
+
+                            <div>
+                                <small>PRESUPUESTO</small>
+                                <strong>S/ 50</strong>
+                            </div>
+
+                            <div>
+                                <small>ESTADO</small>
+                                <strong>Activa</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="acciones-solicitud">
+
+                            <a
+                                href="#postulaciones"
+                                class="button boton-pequeno"
+                            >
+                                Ver postulaciones
+                            </a>
+
+                            <button class="boton-texto">
+                                Editar
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- SOLICITUD 2 -->
+                    <article class="solicitud-item">
+
+                        <div class="solicitud-superior">
+
+                            <span class="tag tag-plan">
+                                Programado
+                            </span>
+
+                            <span>
+                                San Sebastián
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Instalación de luminarias en sala
+                        </h3>
+
+                        <p>
+                            Instalación de cuatro focos LED y
+                            revisión de dos interruptores.
+                        </p>
+
+
+                        <div class="datos-solicitud">
+
+                            <div>
+                                <small>PUBLICADO</small>
+                                <strong>Hace 1 día</strong>
+                            </div>
+
+                            <div>
+                                <small>POSTULACIONES</small>
+                                <strong>2</strong>
+                            </div>
+
+                            <div>
+                                <small>PRESUPUESTO</small>
+                                <strong>S/ 120</strong>
+                            </div>
+
+                            <div>
+                                <small>ESTADO</small>
+                                <strong>Activa</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="acciones-solicitud">
+
+                            <a
+                                href="#postulaciones"
+                                class="button boton-pequeno"
+                            >
+                                Ver postulaciones
+                            </a>
+
+                            <button class="boton-texto">
+                                Editar
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+
+                <!-- POSTULACIONES -->
+                <section
+                    class="panel-card"
+                    id="postulaciones"
+                >
+
+                    <div class="panel-titulo">
+
+                        <div>
+
+                            <p class="titulo-pequeno">
+                                POSTULACIONES RECIBIDAS
+                            </p>
+
+                            <h2>
+                                Trabajadores interesados
+                            </h2>
+
+                            <p>
+                                Para: Reparación de fuga en caño de cocina
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- TRABAJADOR 1 -->
+                    <article class="postulacion">
+
+                        <div class="trabajador-info">
+
+                            <div class="avatar">
+                                MC
+                            </div>
+
+
+                            <div>
+
+                                <div class="trabajador-nombre">
+
+                                    <h3>
+                                        Mario Condori
+                                    </h3>
+
+                                    <span class="tag tag-ok">
+                                        Verificado
+                                    </span>
+
+                                </div>
+
+
+                                <strong class="especialidad">
+                                    Gasfitero técnico · ★ 4.9
+                                </strong>
+
+
+                                <p>
+                                    Puedo asistir mañana por la mañana.
+                                    Cuento con herramientas y experiencia
+                                    en reparaciones domésticas.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="precio">
+
+                            <small>PROPUESTA</small>
+
+                            <strong>
+                                S/ 45.00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="postulacion-botones">
+
+                            <button class="button boton-pequeno">
+                                Ver perfil
+                            </button>
+
+                            <button
+                                class="button boton-amarillo boton-pequeno elegir-trabajador"
+                                data-nombre="Mario Condori"
+                            >
+                                Elegir prestador
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TRABAJADOR 2 -->
+                    <article class="postulacion">
+
+                        <div class="trabajador-info">
+
+                            <div class="avatar">
+                                JA
+                            </div>
+
+
+                            <div>
+
+                                <div class="trabajador-nombre">
+
+                                    <h3>
+                                        José Apaza
+                                    </h3>
+
+                                    <span class="tag tag-ok">
+                                        Verificado
+                                    </span>
+
+                                </div>
+
+
+                                <strong class="especialidad">
+                                    Gasfitería · ★ 4.7
+                                </strong>
+
+
+                                <p>
+                                    Disponible hoy por la tarde.
+                                    Tengo experiencia en fugas e
+                                    instalaciones sanitarias.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="precio">
+
+                            <small>PROPUESTA</small>
+
+                            <strong>
+                                S/ 50.00
+                            </strong>
+
+                        </div>
+
+
+                        <div class="postulacion-botones">
+
+                            <button class="button boton-pequeno">
+                                Ver perfil
+                            </button>
+
+                            <button
+                                class="button boton-amarillo boton-pequeno elegir-trabajador"
+                                data-nombre="José Apaza"
+                            >
+                                Elegir prestador
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+
+                <!-- HISTORIAL -->
+                <section class="panel-card">
+
+                    <div class="panel-titulo">
+
+                        <div>
+
+                            <p class="titulo-pequeno">
+                                HISTORIAL
+                            </p>
+
+                            <h2>
+                                Servicios anteriores
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="historial-item">
+
+                        <div>
+
+                            <span class="tag tag-ok">
+                                Finalizado
+                            </span>
+
+                            <h3>
+                                Limpieza general de departamento
+                            </h3>
+
+                            <p>
+                                Trabajadora: Rosa Quispe · 28/09/2026
+                            </p>
+
+                        </div>
+
+
+                        <a href="#calificar">
+                            Calificar →
+                        </a>
+
+                    </div>
+
+
+                    <div class="historial-item">
+
+                        <div>
+
+                            <span class="tag tag-ok">
+                                Finalizado
+                            </span>
+
+                            <h3>
+                                Reparación de tomacorriente
+                            </h3>
+
+                            <p>
+                                Trabajador: Carlos Huamán · 14/09/2026
+                            </p>
+
+                        </div>
+
+
+                        <strong class="calificado">
+                            ★ 5.0
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- CALIFICACIÓN -->
+                <section
+                    class="panel-card"
+                    id="calificar"
+                >
+
+                    <p class="titulo-pequeno">
+                        CALIFICACIÓN PENDIENTE
+                    </p>
+
+                    <h2>
+                        Calificar servicio
+                    </h2>
+
+
+                    <div class="calificacion">
+
+                        <h3>
+                            Limpieza general de departamento
+                        </h3>
+
+                        <p>
+                            Servicio realizado por
+                            <strong>Rosa Quispe</strong>
+                        </p>
+
+
+                        <div id="estrellas" class="estrellas">
+
+                            <button data-value="1">★</button>
+                            <button data-value="2">★</button>
+                            <button data-value="3">★</button>
+                            <button data-value="4">★</button>
+                            <button data-value="5">★</button>
+
+                        </div>
+
+
+                        <textarea
+                            id="comentario"
+                            rows="4"
+                            placeholder="Cuéntanos cómo fue tu experiencia..."
+                        ></textarea>
+
+
+                        <button
+                            id="enviarCalificacion"
+                            class="button"
+                        >
+                            Enviar calificación
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+
+            <!-- SIDEBAR -->
+            <aside class="panel-lateral">
+
+
+                <!-- PERFIL -->
+                <section class="perfil-card">
+
+                    <div
+                        class="perfil-avatar"
+                        id="inicialCliente"
+                    >
+                        C
+                    </div>
+
+                    <p class="titulo-pequeno">
+                        CUENTA DE CLIENTE
+                    </p>
+
+                    <h2 id="perfilNombre">
+                        Cliente
+                    </h2>
+
+                    <p>
+                        Miembro de Servilink
+                    </p>
+
+
+                    <div class="perfil-datos">
+
+                        <div>
+                            <small>Celular</small>
+                            <strong id="perfilCelular">
+                                999999999
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Correo</small>
+                            <strong id="perfilCorreo">
+                                cliente@email.com
+                            </strong>
+                        </div>
+
+                        <div>
+                            <small>Distrito</small>
+                            <strong id="perfilDistrito">
+                                Cusco
+                            </strong>
+                        </div>
+
+                    </div>
+
+
+                    <button class="button boton-perfil">
+                        Editar perfil
+                    </button>
+
+                </section>
+
+
+
+                <!-- CONFIGURACIÓN -->
+                <section class="config-card">
+
+                    <h3>
+                        Configuración
+                    </h3>
+
+
+                    <a href="#">
+                        Editar datos personales
+                        <span>›</span>
+                    </a>
+
+                    <a href="#">
+                        Cambiar contraseña
+                        <span>›</span>
+                    </a>
+
+                    <a href="#">
+                        Notificaciones
+                        <span>›</span>
+                    </a>
+
+                    <a href="#">
+                        Privacidad y seguridad
+                        <span>›</span>
+                    </a>
+
+                </section>
+
+
+
+                <!-- TRABAJADOR -->
+                <section class="convertir-card">
+
+                    <span>
+                        SERVILINK PARA TRABAJADORES
+                    </span>
+
+                    <h2>
+                        ¿También ofreces algún servicio?
+                    </h2>
+
+                    <p>
+                        Registra tu perfil profesional y comienza
+                        a recibir oportunidades de trabajo.
+                    </p>
+
+
+                    <a
+                        href="pantallaregistro_trabajador.html"
+                        class="button"
+                    >
+                        Conviértete en trabajador
+                    </a>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+
+    <div id="mensajeToast" class="mensaje-toast"></div>
+
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="wrap footer-wrap">
+
+            <a class="brand" href="index.html">
+
+                <span class="brand-icon"></span>
+
+                Servilink
+
+            </a>
+
+            <p>
+                Prototipo académico · Ingeniería Web ·
+                Proyecto Semestral · Universidad Continental
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
