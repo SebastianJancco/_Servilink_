@@ -1,0 +1,46 @@
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+key.properties
+google-services.json
+
+# Laravel
+**/vendor/
+**/node_modules/
+**/storage/logs/*
+**/storage/framework/cache/*
+**/storage/framework/sessions/*
+**/storage/framework/views/*
+**/bootstrap/cache/*.php
+**/.phpunit.result.cache
+**/database/*.sqlite
+**/database/*.sqlite-*
+**/database/*.db
+
+# Archivos locales
+.vscode/
+.idea/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Android: mantener el proyecto fuente, excluir archivos generados
+**/.gradle/
+**/build/
+**/.cxx/
+**/local.properties
+**/captures/
+**/*.apk
+**/*.aab
+
+# Archivos de firma y datos privados
+**/signing.properties
+**/release.properties
+**/secrets.properties
