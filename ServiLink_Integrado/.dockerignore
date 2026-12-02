@@ -1,0 +1,7 @@
+android
+node_modules
+www
+referencias_originales
+package.json
+package-lock.json
+capacitor.config.json
