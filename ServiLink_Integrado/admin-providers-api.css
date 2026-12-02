@@ -1,0 +1,10 @@
+/* ServiLink KYC conectado con Laravel: ajustes accesibles y de carga */
+.provider-api-hint{margin:.8rem 0;padding:.7rem 1rem;background:#ecf6f3;color:#1e6853;border:1px solid #d2e8df;border-radius:10px;font-size:.85rem}
+.provider-api-toolbar{display:flex;justify-content:flex-end;gap:.7rem;margin:.65rem 0}
+.provider-api-pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1rem;margin:1rem 0;color:var(--muted);font-size:.87rem}
+.document-viewer{margin-top:1rem;min-height:140px}
+.document-item b{overflow-wrap:anywhere}
+.document-item small{color:var(--muted)}
+.kyc-column .btn{font-size:.82rem;padding:.5rem .7rem}
+button[disabled]{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){.provider-api-toolbar{justify-content:stretch}.provider-api-toolbar button{width:100%}}

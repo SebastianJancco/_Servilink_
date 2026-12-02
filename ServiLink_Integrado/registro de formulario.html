@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Publica tu solicitud de servicio en Servilink para que profesionales y técnicos disponibles de Cusco Metropolitano se contacten contigo.">
+  <title>Solicitar Servicio | Servilink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mejoras.css"><link rel="stylesheet" href="solicitud-api.css">
+  <script src="config.js" defer></script><script src="servilink-api.js" defer></script><script src="auth.js" defer></script><script src="registro-solicitud.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Header principal -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Servilink, inicio">
+        <span class="brand-icon" aria-hidden="true"></span>
+        Servilink
+      </a>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="trabajadores.html">Trabajadores Disponibles</a>
+        <a aria-current="page" href="registro de formulario.html">Solicitar Servicio</a>
+        <a href="login.html">Mi cuenta</a>
+        <a href="registro-cliente.html" class="button button-nav">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main id="contenido" class="wrap form-page-wrap"><button type="button" class="back-plain" data-back="cliente_solicitud.html">← Volver a mi panel</button>
+    <div class="card form-card">
+
+      <div class="form-header">
+        <div class="form-header-badge">
+          <span class="form-header-icon" aria-hidden="true">📄</span>
+        </div>
+        <div class="form-header-text">
+          <span class="tag tag-plan">Solicitud de servicio</span>
+          <h1>Registro de <span class="marker">solicitud</span></h1>
+          <p>
+            Completa la información de tu solicitud para que los prestadores interesados puedan comunicarse contigo.
+          </p>
+        </div>
+      </div>
+
+      <hr class="form-divider">
+      <p id="solicitudApiEstado" role="status" aria-live="polite">Comprobando tu sesión de Laravel…</p>
+
+      <form id="formSolicitud" action="#" method="POST" enctype="multipart/form-data" class="form-grid" novalidate>
+
+        <!-- SECCIÓN 1: ¿Qué necesitas? -->
+        <fieldset class="form-section">
+          <legend class="form-section-legend">¿Qué necesitas?</legend>
+
+          <!-- 1. Servicio que requiere * -->
+          <div class="form-group">
+            <label for="servicio">Servicio que requiere *</label>
+            <select id="servicio" name="servicio" required aria-describedby="ayudaServicio errorServicio">
+              <option value="" disabled selected>Selecciona el servicio que necesitas</option>
+              <option value="Gasfitería">Gasfitería</option>
+              <option value="Electricidad">Electricidad</option>
+              <option value="Limpieza">Limpieza</option>
+              <option value="Carpintería">Carpintería</option>
+              <option value="Cerrajería">Cerrajería</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Albañilería">Albañilería</option>
+              <option value="Jardinería">Jardinería</option>
+              <option value="Reparaciones">Reparaciones</option>
+              <option value="Soporte tecnológico">Soporte tecnológico</option>
+              <option value="Otro">Otro</option>
+            </select>
+            <p class="form-help" id="ayudaServicio">Selecciona la categoría del trabajo o mantenimiento.</p>
+            <div class="form-error" id="errorServicio" aria-live="polite"></div>
+          </div>
+
+          <!-- 2. Subcategoría del problema * -->
+          <div class="form-group">
+            <label for="subcategoria">Subcategoría del problema *</label>
+            <select id="subcategoria" name="subcategoria" required disabled aria-describedby="ayudaSubcategoria errorSubcategoria">
+              <option value="" disabled selected>Primero selecciona un servicio</option>
+            </select>
+            <p class="form-help" id="ayudaSubcategoria">
+              Esto permite que te contacten los prestadores especializados en tu problema.
+            </p>
+            <div class="form-error" id="errorSubcategoria" aria-live="polite"></div>
+          </div>
+
+          <!-- Input condicional para 'Otro' en subcategoría -->
+          <div class="form-group" id="grupoSubcategoriaOtro" hidden>
+            <label for="subcategoriaOtro">Especifica el problema *</label>
+            <input
+              type="text"
+              id="subcategoriaOtro"
+              name="subcategoriaOtro"
+              placeholder="Indica en pocas palabras qué necesitas reparar o realizar..."
+              maxlength="100"
+              aria-describedby="errorSubcategoriaOtro"
+            >
+            <div class="form-error" id="errorSubcategoriaOtro" aria-live="polite"></div>
+          </div>
+          <div class="form-group">
+            <label for="tituloSolicitud">Título de la solicitud *</label>
+            <input id="tituloSolicitud" name="tituloSolicitud" maxlength="150" type="text" required
+              placeholder="Ej.: Limpieza profunda de departamento" aria-describedby="errorTituloSolicitud">
+            <p class="form-help">Un título claro ayudará a los trabajadores a identificar tu solicitud.</p>
+            <div class="form-error" id="errorTituloSolicitud" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <!-- SECCIÓN 2: ¿Dónde? -->
+        <fieldset class="form-section">
+          <legend class="form-section-legend">¿Dónde?</legend>
+
+          <!-- 3. Distrito del Cusco * -->
+          <div class="form-group">
+            <label for="distrito">Distrito del Cusco *</label>
+            <select id="distrito" name="distrito" required aria-describedby="errorDistrito">
+              <option value="" disabled selected>Selecciona el distrito</option>
+              <option value="Cusco">Cusco</option>
+              <option value="Wanchaq">Wanchaq</option>
+              <option value="Santiago">Santiago</option>
+              <option value="San Sebastián">San Sebastián</option>
+              <option value="San Jerónimo">San Jerónimo</option>
+              <option value="Poroy">Poroy</option>
+              <option value="Saylla">Saylla</option>
+              <option value="Ccorca">Ccorca</option>
+            </select>
+            <div class="form-error" id="errorDistrito" aria-live="polite"></div>
+          </div>
+
+          <!-- 4. Referencia * -->
+          <div class="form-group">
+            <div class="label-with-counter">
+              <label for="referencia">Referencia *</label>
+              <span class="char-counter" id="contadorReferencia" aria-live="polite">0 / 120</span>
+            </div>
+            <input
+              type="text"
+              id="referencia"
+              name="referencia"
+              placeholder="Ej.: A media cuadra del Mercado de Wanchaq, portón verde"
+              maxlength="120"
+              required
+              aria-describedby="ayudaReferencia errorReferencia"
+            >
+            <p class="form-help" id="ayudaReferencia">
+              Indica puntos de referencia para que el prestador ubique tu domicilio fácilmente.
+            </p>
+            <div class="form-error" id="errorReferencia" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <!-- SECCIÓN 3: ¿Cuándo? -->
+        <fieldset class="form-section">
+          <legend class="form-section-legend">¿Cuándo?</legend>
+
+          <!-- 5. Rango de días requeridos * -->
+          <div class="chips-group" role="group" aria-label="Atajos para rango de fechas">
+            <span class="chips-label">Atajos de fecha:</span>
+            <div class="chips-list">
+              <button type="button" class="chip-button" data-rango-dia="hoy">Hoy</button>
+              <button type="button" class="chip-button" data-rango-dia="2-3-dias">En 2–3 días</button>
+              <button type="button" class="chip-button" data-rango-dia="esta-semana">Esta semana</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fechaDesde">Disponible desde *</label>
+              <input type="date" id="fechaDesde" name="fechaDesde" required aria-describedby="errorFechaDesde">
+              <div class="form-error" id="errorFechaDesde" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="fechaHasta">Disponible hasta *</label>
+              <input type="date" id="fechaHasta" name="fechaHasta" required aria-describedby="errorFechaHasta">
+              <div class="form-error" id="errorFechaHasta" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="form-help">Un rango amplio permite que más prestadores puedan postular.</p>
+
+          <!-- 6. Rango de horario requerido * -->
+          <div class="chips-group" role="group" aria-label="Atajos para rango de horario">
+            <span class="chips-label">Atajos de horario:</span>
+            <div class="chips-list">
+              <button type="button" class="chip-button" data-rango-hora="manana">Mañana 8–12</button>
+              <button type="button" class="chip-button" data-rango-hora="tarde">Tarde 14–18</button>
+              <button type="button" class="chip-button" data-rango-hora="todo-el-dia">Todo el día 8–18</button>
+              <button type="button" class="chip-button" data-rango-hora="otro">Otro</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="horaDesde">Desde *</label>
+              <input type="time" id="horaDesde" name="horaDesde" required aria-describedby="errorHoraDesde">
+              <div class="form-error" id="errorHoraDesde" aria-live="polite"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="horaHasta">Hasta *</label>
+              <input type="time" id="horaHasta" name="horaHasta" required aria-describedby="errorHoraHasta">
+              <div class="form-error" id="errorHoraHasta" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="form-error" id="errorHorarioRango" aria-live="polite"></div>
+
+          <!-- Resumen en vivo -->
+          <div class="schedule-summary-wrap">
+            <span class="tag tag-plan" id="resumenHorario" aria-live="polite">
+              Selecciona fechas y horarios para ver el resumen
+            </span>
+          </div>
+        </fieldset>
+
+        <!-- SECCIÓN 4: Evidencia -->
+        <fieldset class="form-section">
+          <legend class="form-section-legend">Evidencia</legend>
+
+          <!-- 7. Fotografías de evidencia (opcional) -->
+          <div class="form-group">
+            <label id="labelFotos">
+              Fotografías de evidencia del problema <span class="label-optional">(opcional)</span>
+            </label>
+
+            <div
+              class="uploader-zone"
+              id="zonaCarga"
+              role="button"
+              tabindex="0"
+              aria-labelledby="labelFotos"
+            >
+              <div class="uploader-icon" aria-hidden="true">📷</div>
+              <p class="uploader-prompt">
+                <strong>Arrastra y suelta tus fotos aquí</strong> o
+              </p>
+              <button type="button" class="button-uploader" id="btnSeleccionarFotos">
+                Seleccionar fotos
+              </button>
+              <input
+                type="file"
+                id="fotosInput"
+                name="fotos"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                class="visually-hidden"
+                aria-label="Subir fotografías de evidencia"
+              >
+              <p class="uploader-limits">
+                Formatos JPG, PNG o WEBP · Máximo 5 fotos · Hasta 4 MB cada una
+              </p>
+            </div>
+
+            <div class="uploader-status">
+              <span class="uploader-count" id="contadorFotos" aria-live="polite">0 de 5 fotos</span>
+              <button type="button" class="uploader-clear" id="btnLimpiarFotos" hidden>Quitar todas</button>
+            </div>
+
+            <div class="uploader-previews" id="grillaMiniaturas" aria-live="polite"></div>
+            <div class="form-error" id="errorFotos" aria-live="polite"></div>
+
+            <p class="form-help">
+              Sube fotos del problema para que los prestadores estimen mejor tu solicitud.
+            </p>
+          </div>
+        </fieldset>
+
+        <!-- SECCIÓN 5: Contacto -->
+        <fieldset class="form-section">
+          <legend class="form-section-legend">Contacto</legend>
+
+          <!-- 8. Descripción y teléfono -->
+          <div class="form-group">
+            <div class="label-with-counter">
+              <label for="descripcion">Describa su problema o necesidad *</label>
+              <span class="char-counter" id="contadorDescripcion" aria-live="polite">0 / 500</span>
+            </div>
+            <textarea
+              id="descripcion"
+              name="descripcion"
+              rows="4"
+              maxlength="500"
+              placeholder="Explique brevemente qué necesita, qué problema presenta o qué trabajo desea realizar..."
+              required
+              aria-describedby="ayudaDescripcion errorDescripcion"
+            ></textarea>
+            <p class="form-help" id="ayudaDescripcion">
+              Mientras más detalles proporciones, más fácil será que los prestadores comprendan tu solicitud.
+            </p>
+            <div class="form-error" id="errorDescripcion" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="presupuestoSolicitud">Presupuesto estimado en soles (opcional)</label>
+            <input type="number" id="presupuestoSolicitud" name="presupuestoSolicitud" min="0" max="99999999" step="0.01"
+              placeholder="Ej.: 150.00" aria-describedby="errorPresupuestoSolicitud">
+            <div class="form-error" id="errorPresupuestoSolicitud" aria-live="polite"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Número de contacto *</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              placeholder="Ejemplo: 987654321"
+              pattern="[0-9]{9}"
+              maxlength="9"
+              inputmode="numeric"
+              required
+              aria-describedby="ayudaTelefono errorTelefono"
+            >
+            <p class="form-help" id="ayudaTelefono">
+              El teléfono se protege en Laravel y solo se comparte al concretar una asignación de servicio.
+            </p>
+            <div class="form-error" id="errorTelefono" aria-live="polite"></div>
+          </div>
+        </fieldset>
+
+        <!-- Caja de seguridad -->
+        <div class="security-box">
+          <span class="security-box-icon" aria-hidden="true">🔒</span>
+          <div>
+            <strong>Tu información está segura</strong>
+            <p>Tu solicitud y las fotos se guardan en Laravel. El teléfono de contacto se mantiene protegido hasta la asignación.</p>
+          </div>
+        </div>
+
+        <!-- Acciones del formulario -->
+        <div class="form-actions">
+          <a href="cliente_solicitud.html" class="button button-secondary">Cancelar</a>
+          <button type="submit" class="button button-primary">Registrar solicitud</button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- Contenedor accesible para toasts -->
+  <div id="toastContainer" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-wrap">
+      <a class="brand" href="index.html" aria-label="Servilink, inicio">
+        <span class="brand-icon" aria-hidden="true"></span>
+        Servilink
+      </a>
+      <p>Prototipo académico · Ingeniería Web · Proyecto Semestral · Universidad Continental</p>
+    </div>
+  </footer>
+</body>
+</html>

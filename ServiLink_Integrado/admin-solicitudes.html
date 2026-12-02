@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Revisión KYC de solicitudes de trabajadores en Servilink.">
+  <title>Solicitudes · Administración Servilink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css"><link rel="stylesheet" href="admin-providers-api.css"><link rel="stylesheet" href="mejoras.css"><script src="auth.js"></script><script>if(!Auth.session() || Auth.session().role!=="admin") location.replace("login.html?next="+encodeURIComponent(location.pathname.split("/").pop()));</script>
+</head>
+<body data-provider-page="applications">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink<small>Administración</small></a>
+      <nav aria-label="Principal">
+        <a href="admin.html">Resumen</a>
+        <a href="admin-solicitudes.html" aria-current="page">Solicitudes</a>
+        <a href="admin-trabajadores.html">Trabajadores</a>
+        <a href="admin-categorias.html">Categorías</a>
+      </nav>
+      <div class="me"><span class="av" aria-hidden="true">AD</span><div><span>Bienvenida</span><b>Administración</b></div></div>
+      <a class="logout" href="login.html" data-logout title="Cerrar sesión"><span>Cerrar sesión</span></a>
+    </div>
+  </header>
+  <div class="admin-back wrap"><button type="button" data-back="admin.html">← Volver a la página anterior</button></div><main id="contenido" class="wrap page-main">
+    <section class="block" aria-labelledby="t-sol">
+      <div class="head"><div><div class="crumbs"><a href="admin.html">Panel</a><span aria-hidden="true">/</span><span>Solicitudes</span></div><h1 id="t-sol">Bandeja de solicitudes</h1><p>Revisa datos y documentos para aprobar, solicitar subsanaciones o rechazar postulaciones.</p></div></div>
+      <form class="bar" role="search" onsubmit="return false">
+        <div><label for="f-q">Buscar en esta página</label><input type="search" id="f-q" placeholder="Ej. Rosa, 45872316" autocomplete="off"></div>
+        <div><label for="f-of">Oficio</label><select id="f-of"><option value="">Todos los oficios</option></select></div>
+        <div><label for="f-es">Estado</label><select id="f-es"><option value="">Todos los estados</option><option value="pendiente">Pendiente</option><option value="info_solicitada">Información solicitada</option><option value="aprobado">Aprobado</option><option value="rechazado">Rechazado</option><option value="suspendido">Suspendido</option></select></div>
+        <button type="button" class="btn btn-line" id="f-clear">Limpiar filtros</button>
+      </form>
+      <p class="provider-api-hint" id="provider-api-status" role="status" aria-live="polite">Conectando con Laravel…</p>
+      <div class="provider-api-toolbar"><button id="api-refresh" class="btn btn-line btn-sm" type="button">Actualizar desde Laravel</button></div>
+      <div class="tw"><table>
+        <caption id="sol-count" aria-live="polite"></caption>
+        <thead><tr><th scope="col">Postulante</th><th scope="col">Oficio</th><th scope="col">Distrito</th><th scope="col">Fecha de postulación</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+        <tbody id="sol-body"></tbody>
+      </table></div>
+      <div id="api-pages" class="provider-api-pager"></div>
+    </section>
+  </main>
+  <dialog id="dlg" aria-labelledby="d-name">
+    <div class="dh"><div class="who"><span class="av" id="d-av" aria-hidden="true"></span><div><h3 id="d-name"></h3><small id="d-sub"></small></div></div><div class="dialog-actions"><span class="tag" id="d-tag"></span><button class="x" id="d-x" aria-label="Cerrar">×</button></div></div>
+    <div class="db" id="d-body"></div>
+  </dialog>
+  <div id="toasts" aria-live="polite" aria-atomic="true"></div>
+  <footer><div class="wrap fw"><a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink</a><nav class="fl" aria-label="Enlaces del sitio"><a href="index.html">Inicio público</a><a href="trabajadores.html">Trabajadores</a><a href="login.html">Iniciar sesión</a></nav><p>Prototipo académico · Ingeniería Web · Proyecto Semestral · Universidad Continental</p></div></footer>
+  <script src="config.js" defer></script>
+  <script src="servilink-api.js" defer></script>
+  <script src="admin-providers-api.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Trabajadores disponibles · ServiLink</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Estilos existentes -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mejoras.css">
+
+  <!-- Scripts -->
+  <script src="auth.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="directorio.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+
+      <a class="brand" href="index.html">
+        <span class="brand-icon"></span>
+        ServiLink
+      </a>
+
+      <nav class="primary-nav">
+        <a href="index.html">Inicio</a>
+        <a href="trabajadores.html">Trabajadores</a>
+        <a href="registro de formulario.html">Solicitar servicio</a>
+        <a href="login.html">Mi cuenta</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Encabezado -->
+    <div class="s-top">
+      <div class="s-panel">
+
+        <button
+          class="back-plain"
+          data-back="index.html"
+          type="button"
+          style="color:white"
+        >
+          ← Volver
+        </button>
+
+        <span class="badge-label">
+          PROFESIONALES DISPONIBLES
+        </span>
+
+        <h1>Encuentra un trabajador</h1>
+
+        <p>
+          Explora los oficios habilitados en nuestra plataforma
+          y publica una solicitud de servicio para recibir propuestas.
+        </p>
+
+      </div>
+    </div>
+
+    <!-- Directorio de trabajadores -->
+    <div class="s-panel" style="padding:2.4rem 0 4rem">
+
+      <section class="s-card">
+
+        <h2>Directorio de prestadores</h2>
+
+        <label for="filtroOficio">
+          Filtrar por oficio
+        </label>
+
+        <select
+          id="filtroOficio"
+          class="s-form"
+          style="padding:.7rem; max-width:340px"
+        >
+          <option value="">Todos los oficios</option>
+        </select>
+
+        <!-- Aquí directorio.js mostrará los trabajadores de Laravel -->
+        <div id="listaTrabajadores"></div>
+
+        <p class="s-muted">
+          Directorio de trabajadores registrados en ServiLink.
+        </p>
+
+        <div class="s-actions">
+          <a
+            class="s-btn sun"
+            href="registro de formulario.html"
+          >
+            Publicar solicitud
+          </a>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap footer-wrap">
+
+      <a class="brand" href="index.html">
+        ServiLink
+      </a>
+
+      <p>
+        Cusco, Perú · Prototipo académico
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>

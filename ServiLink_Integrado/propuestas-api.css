@@ -1,0 +1,13 @@
+/* Paso 37: estilos de propuestas y ventana modal; sin cambiar la paleta general. */
+.s-proposal-dialog{width:min(520px,calc(100% - 24px));max-height:min(90dvh,790px);overflow-y:auto;border:1px solid #cbdcd8;border-radius:18px;padding:1.5rem;color:#102a30;background:#fff;box-shadow:0 30px 90px #082c33a0}
+.s-proposal-dialog::backdrop{background:rgba(8,29,34,.66)}
+.s-proposal-dialog h2{font-size:1.55rem;color:#102a30;margin:0 0 .6rem}
+.s-proposal-dialog textarea{min-height:115px;resize:vertical}
+.s-proposal-dialog .s-form{gap:.8rem}
+.s-proposal-message{min-height:1.4rem;margin:.2rem 0;color:#176346;font-weight:600;font-size:.92rem}
+.s-proposal-message.error{color:#a12622}
+.s-proposal-card strong{font-weight:800}
+.s-proposal-card h3{margin-bottom:.6rem}
+.s-item .s-actions{margin:.8rem 0 0}
+.s-item button:disabled{cursor:not-allowed;opacity:.6}
+@media(max-width:540px){.s-proposal-dialog{padding:1rem}.s-proposal-dialog .s-actions>*{width:100%}}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="Resumen del panel de administración de Servilink." name="description"/>
+<title>Resumen · Administración Servilink</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="admin.css" rel="stylesheet"/><link href="mejoras.css" rel="stylesheet"/><script src="auth.js"></script><script>if(!Auth.session() || Auth.session().role!=="admin") location.replace("login.html?next="+encodeURIComponent(location.pathname.split("/").pop()));</script>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink<small>Administración</small></a>
+<nav aria-label="Principal">
+<a aria-current="page" href="admin.html">Resumen</a>
+<a href="admin-solicitudes.html">Solicitudes</a>
+<a href="admin-trabajadores.html">Trabajadores</a>
+<a href="admin-categorias.html">Categorías</a>
+</nav>
+<div class="me"><span aria-hidden="true" class="av">AD</span><div><span>Bienvenida</span><b>Administración</b></div></div>
+<a class="logout" data-logout="" href="login.html" title="Cerrar sesión">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</header>
+<div class="admin-back wrap"><button data-back="index.html" type="button">← Volver a la página anterior</button></div><main id="contenido">
+<section aria-labelledby="t-hero" class="hero">
+<div class="wrap">
+<div class="crumbs"><a href="login.html">Acceso</a><span aria-hidden="true">/</span><span>Resumen</span></div>
+<h1 id="t-hero">Panel de <span class="marker">administración</span></h1>
+<p>Gestiona las solicitudes KYC, las cuentas de trabajadores y los oficios disponibles en Cusco.</p>
+<section aria-label="Resumen de solicitudes" class="stats" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))"><div class="stat s-sun"><span>Pendientes por revisar</span><b data-metric="providers_pending" id="m-open">—</b><p>Postulaciones de trabajadores</p></div><div class="stat s-ok"><span>Trabajadores aprobados</span><b data-metric="providers_approved" id="m-act">—</b><p>Prestadores verificados</p></div><div class="stat s-plan"><span>Solicitudes abiertas</span><b data-metric="requests_open" id="m-info">—</b><p>Servicios por atender</p></div><div class="stat s-hot"><span>Solicitudes totales</span><b data-metric="requests_total" id="m-no">—</b><p>Servicios registrados</p></div><div class="stat s-plan"><span>Reportes pendientes</span><b data-metric="reports_pending" id="m-reports">—</b><p>Reportes por moderar</p></div><div class="stat s-ok"><span>Clientes registrados</span><b data-metric="clients" id="m-clients">—</b><p>Cuentas de clientes</p></div></section><p aria-live="polite" id="api-status" role="status" style="margin-top:1rem;color:#d5e8e4;font-size:.92rem">Consultando los indicadores reales de Laravel…</p>
+</div>
+</section>
+
+<section class="wrap" style="padding:1.5rem 0 3rem;"><div style="background:#f1f7f5;border:1px solid #b9d3ca;border-radius:14px;padding:1.2rem 1.4rem;"><h2 style="font-size:1.15rem;color:#103e40;margin:0 0 .6rem;">Resumen conectado a Laravel</h2><p style="margin:0 0 .85rem;color:#365d5e;font-size:.92rem">Estas seis cifras provienen directamente de la base de datos de ServiLink. Si aún no existen registros, mostrarán cero.</p><p style="margin:0;color:#365d5e;font-size:.92rem">Los módulos de Solicitudes, Trabajadores y Categorías todavía muestran información de demostración. Se conectarán por separado antes de usarlos con datos reales.</p><button id="actualizar-dashboard" style="margin-top:1rem;padding:.7rem 1rem;background:#0e4f57;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer" type="button">Actualizar indicadores</button></div></section></main>
+<div aria-atomic="true" aria-live="polite" id="toasts"></div>
+<footer>
+<div class="wrap fw">
+<a class="logo" href="admin.html"><i aria-hidden="true"></i>Servilink</a>
+<nav aria-label="Enlaces del sitio" class="fl">
+<a href="index.html">Inicio público</a><a href="trabajadores.html">Trabajadores</a><a href="login.html">Iniciar sesión</a>
+</nav>
+<p>Prototipo académico · Ingeniería Web · Proyecto Semestral · Universidad Continental</p>
+</div>
+</footer>
+
+<script defer="" src="config.js"></script><script defer="" src="servilink-api.js"></script><script defer="" src="admin-dashboard-api.js"></script></body>
+</html>

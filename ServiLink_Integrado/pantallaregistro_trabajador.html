@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiLink - Solicitud de Prestador Verificado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="trabajador-registro.css">
+    <link rel="stylesheet" href="mejoras.css">
+    <link rel="stylesheet" href="postulacion-api.css">
+    <script src="config.js" defer></script>
+    <script src="servilink-api.js" defer></script>
+    <script src="postulacion.js" defer></script>
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="cliente_solicitud.html" class="logo-brand">
+            <span class="logo-dot"></span>
+            ServiLink
+        </a>
+        <div style="font-size: 14px; font-weight: 600;">Cusco, Perú</div>
+    </header>
+
+    <div class="auth-card">
+        <div class="form-title">
+            <h2>Postular como Prestador Verificado</h2>
+            <p>Completa tu información profesional. Los datos y documentos serán enviados a Laravel para revisión administrativa.</p>
+        </div>
+
+        <!-- Integración real: POST /api/provider/application mediante FormData -->
+        <form id="formPostulacion" action="#" method="POST" enctype="multipart/form-data">
+            
+            <!-- 1. DATOS PERSONALES E IDENTIFICACIÓN -->
+            <div class="section-subtitle">1. Datos Personales e Identificación</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="nombre_completo">Nombre Completo y Apellidos (como figura en tu documento oficial) *</label>
+                    <input type="text" id="nombre_completo" name="nombre_completo" placeholder="Ej. Juan Carlos Pérez Gómez" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc_type_trabajador">Tipo de Documento *</label>
+                    <select id="doc_type_trabajador" name="tipo_documento" onchange="updateDocValidation('doc_type_trabajador', 'doc_num_trabajador')" required>
+                        <option value="">-- Seleccionar --</option>
+                        <option value="DNI">DNI</option>
+                        <option value="CE">Carné de Extranjería</option>
+                        <option value="Pasaporte">Pasaporte</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doc_num_trabajador">Número de Documento *</label>
+                    <input type="text" id="doc_num_trabajador" name="numero_documento" placeholder="Selecciona el tipo primero" required disabled>
+                </div>
+
+                <div class="form-group">
+                    <label for="adjunto_dni">DNI - Anverso (JPG, PNG o PDF; máximo 5 MB) *</label>
+                    <input type="file" id="adjunto_dni" name="adjunto_dni" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adjunto_dni_reverso">DNI - Reverso (JPG, PNG o PDF; máximo 5 MB) *</label>
+                    <input type="file" id="adjunto_dni_reverso" name="adjunto_dni_reverso" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="selfie_validacion">Selfie de Validación (Rostro junto a tu documento) *</label>
+                    <input type="file" id="selfie_validacion" name="selfie_validacion" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha_nacimiento">Fecha de Nacimiento *</label>
+                    <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="distrito">Distrito de Residencia (Cusco Metropolitano) *</label>
+                    <select id="distrito" name="distrito" required disabled>
+                        <option value="">Cargando distritos de Laravel…</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="direccion">Dirección de Residencia Actual (Dirección exacta) *</label>
+                    <input type="text" id="direccion" name="direccion" placeholder="Av. / Calle / Nro / Mz. Lote" required>
+                </div>
+            </div>
+
+            <!-- 2. CONTACTO DIRECTO DE TRABAJO -->
+            <div class="section-subtitle">2. Contacto Directo</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="telefono_movil">Teléfono Móvil / WhatsApp de Trabajo *</label>
+                    <input type="tel" 
+                           id="telefono_movil"
+                           name="telefono_movil"
+                           placeholder="9XX XXX XXX" 
+                           maxlength="9" 
+                           pattern="9[0-9]{8}" 
+                           oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value.length > 0 && this.value[0] !== '9') this.value = '';" 
+                           title="Debe empezar con 9 y tener exactamente 9 dígitos" 
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefono_emergencia">Teléfono Alternativo / De Emergencia *</label>
+                    <input type="tel" 
+                           id="telefono_emergencia"
+                           name="telefono_emergencia"
+                           placeholder="9XX XXX XXX" 
+                           maxlength="9" 
+                           pattern="9[0-9]{8}" 
+                           oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value.length > 0 && this.value[0] !== '9') this.value = '';" 
+                           title="Debe empezar con 9 y tener exactamente 9 dígitos" 
+                           required>
+                </div>
+            </div>
+
+            <!-- 3. ESPECIALIDAD, COMPETENCIAS Y PREVENCIÓN -->
+            <div class="section-subtitle">3. Especialidad, Competencias y Prevención de Accidentes</div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="categoria_oficio">Categorías/Oficios a Postular *</label>
+                    <select id="categoria_oficio" name="categoria_oficio" required disabled>
+                        <option value="">Cargando categorías de Laravel…</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="anios_experiencia">Años de Experiencia *</label>
+                    <input type="number" id="anios_experiencia" name="anios_experiencia" min="0" max="60" step="1" placeholder="Ej. 3" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="cert_option">Certificados de Capacitación o Estudios *</label>
+                    <select id="cert_option" name="tipo_certificacion" onchange="toggleCertFile()" required>
+                        <option value="">-- Seleccionar opción --</option>
+                        <option value="certificacion">Con Certificación (Sencico, CETPRO, etc.)</option>
+                        <option value="especialista">Especialista / Empírico</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width" id="cert_file_group" style="display: none;">
+                    <label for="cert_file_input">Adjuntar Certificado de Capacitación o Documento de Especialista *</label>
+                    <input type="file" id="cert_file_input" name="adjunto_certificado" accept=".jpg,.jpeg,.png,.pdf">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="adjunto_licencia_riesgo">Licencia o Certificación de Trabajo de Riesgo (Electricidad, Altura, Gasfitería)</label>
+                    <input type="file" id="adjunto_licencia_riesgo" name="adjunto_licencia_riesgo" accept=".jpg,.jpeg,.png,.pdf">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="fotos_portafolio">Foto principal de trabajos realizados (portafolio) *</label>
+                    <input type="file" id="fotos_portafolio" name="fotos_portafolio" accept=".jpg,.jpeg,.png,.pdf" required>
+                    <p class="sl-help">El backend actual admite un solo archivo de portafolio por postulación. No selecciones varias fotos: las demás no se guardarían.</p>
+                </div>
+
+                <div class="checkbox-group full-width">
+                    <input type="checkbox" id="epp_check" name="declaracion_epp" value="1" required>
+                    <label for="epp_check">
+                        <strong>Declaración de Equipos y Protección (EPPs):</strong> Declaro bajo juramento que poseo herramientas en buen estado y Equipos de Protección Personal (casco, botas de seguridad, guantes dieléctricos, gafas) aptos para brindar el servicio.
+                    </label>
+                </div>
+                <div class="form-group full-width">
+                    <label for="biografia">Describe tu experiencia y los servicios que ofreces (opcional)</label>
+                    <textarea id="biografia" name="biografia" maxlength="1500" rows="3" placeholder="Por ejemplo, tipos de trabajo que realizas y experiencia profesional…"></textarea>
+                </div>
+            </div>
+
+            <!-- 4. SEGURIDAD Y ANTECEDENTES -->
+            <div class="section-subtitle">4. Seguridad y Antecedentes</div>
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="adjunto_antecedentes">Certificado de Antecedentes Policiales o Judiciales (PDF, max 90 días) *</label>
+                    <input type="file" id="adjunto_antecedentes" name="adjunto_antecedentes" accept=".jpg,.jpeg,.png,.pdf" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Referencias laborales verificables (dos contactos) *</label>
+                    <p class="sl-help">Laravel recibirá cada referencia por separado para facilitar su revisión.</p>
+                    <div class="sl-referencias">
+                        <div class="sl-ref-item">
+                            <strong>Referencia 1</strong>
+                            <label for="ref_nombre_1">Nombre completo *</label>
+                            <input type="text" id="ref_nombre_1" maxlength="120" required placeholder="Nombre del cliente o empleador">
+                            <label for="ref_telefono_1">Teléfono *</label>
+                            <input type="tel" id="ref_telefono_1" maxlength="20" required placeholder="Ej. 987654321">
+                        </div>
+                        <div class="sl-ref-item">
+                            <strong>Referencia 2</strong>
+                            <label for="ref_nombre_2">Nombre completo *</label>
+                            <input type="text" id="ref_nombre_2" maxlength="120" required placeholder="Nombre del cliente o empleador">
+                            <label for="ref_telefono_2">Teléfono *</label>
+                            <input type="tel" id="ref_telefono_2" maxlength="20" required placeholder="Ej. 912345678">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. TÉRMINOS, CONDICIONES Y DESLINDE -->
+            <div class="section-subtitle">5. Términos, Condiciones y Deslinde de Responsabilidad</div>
+            <div class="form-grid">
+                <div class="checkbox-group full-width">
+                    <input type="checkbox" id="veridica_check" name="declaracion_veridica" value="1" required>
+                    <label for="veridica_check">
+                        <strong>Declaración Jurada de Información Verídica:</strong> Declaro bajo juramento que toda la información y documentos enviados son auténticos y verídicos.
+                    </label>
+                </div>
+
+                <div class="checkbox-group full-width">
+                    <input type="checkbox" id="terms_check" name="aceptar_terminos" value="1" required>
+                    <label for="terms_check">
+                        Acepto los <strong>Términos y Condiciones de ServiLink</strong>, incluyendo normas de conducta en el domicilio del cliente y el deslinde de responsabilidad directa frente a negociaciones o pagos informales fuera de la plataforma.
+                    </label>
+                </div>
+            </div>
+
+            <div id="postulacionEstado" class="sl-estado" role="status" aria-live="polite">Conectando con Laravel…</div>
+            <p id="postulacionMensaje" class="field-err" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn-submit" id="postulacionEnviar" disabled>Enviar solicitud de verificación</button>
+        </form>
+
+        <div class="switch-link">
+            <a href="cliente_solicitud.html">← Volver a mi panel de cliente</a>
+        </div>
+    </div>
+    
+    <script>
+        function updateDocValidation(typeSelectId, numInputId) {
+            const docType = document.getElementById(typeSelectId).value;
+            const inputNum = document.getElementById(numInputId);
+
+            inputNum.value = '';
+            inputNum.disabled = false;
+
+            if (docType === 'DNI') {
+                inputNum.maxLength = 8;
+                inputNum.placeholder = "Exacto 8 dígitos";
+                inputNum.oninput = function() {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 8);
+                };
+            } else if (docType === 'CE' || docType === 'Pasaporte') {
+                inputNum.maxLength = 12;
+                inputNum.placeholder = "Máximo 12 caracteres";
+                inputNum.oninput = function() {
+                    this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12);
+                };
+            } else {
+                inputNum.disabled = true;
+                inputNum.placeholder = "Selecciona el tipo primero";
+            }
+        }
+
+        function toggleCertFile() {
+            const certOption = document.getElementById('cert_option').value;
+            const certGroup = document.getElementById('cert_file_group');
+            const certInput = document.getElementById('cert_file_input');
+
+            if (certOption === 'certificacion' || certOption === 'especialista') {
+                certGroup.style.display = 'flex';
+                certInput.required = true;
+            } else {
+                certGroup.style.display = 'none';
+                certInput.required = false;
+                certInput.value = '';
+            }
+        }
+    </script>
+
+</body>
+</html>

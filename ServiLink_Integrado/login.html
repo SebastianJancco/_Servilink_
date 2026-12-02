@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | ServiLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css"><link rel="stylesheet" href="mejoras.css">
+  <style>
+    .sl-oculto{display:none!important}
+    .sl-aviso{padding:12px 15px;border-radius:12px;background:#e8f2f1;color:#123d40;margin:14px 0;font-size:.93rem}
+    .sl-codigo{font:700 1.3rem ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em}
+    .sl-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+    .sl-acciones .button{flex:1}
+    .sl-subtitulo{color:#4D6469;margin:.5rem 0 1rem}
+  </style>
+  <script src="config.js" defer></script>
+  <script src="servilink-api.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon"></span>ServiLink</a>
+    <nav class="primary-nav"><a href="index.html">Inicio</a><a class="button-nav" href="registro-cliente.html">Crear cuenta</a></nav>
+  </div></header>
+  <main class="container auth-container" id="contenido">
+    <section class="card auth-card" aria-labelledby="login-title">
+      <button type="button" class="link-btn" data-back="index.html">← Volver</button>
+      <div class="auth-header">
+        <p class="eyebrow">Acceso unificado con Laravel</p>
+        <h1 id="login-title">Bienvenido a ServiLink</h1>
+        <p class="lead">Cliente o trabajador: DNI. Administrador: correo electrónico. Todos ingresan desde aquí.</p>
+      </div>
+      <section id="etapaCredenciales">
+        <form id="loginForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group"><label for="identificador">DNI o correo electrónico</label>
+              <input id="identificador" type="text" autocomplete="username" placeholder="DNI de 8 dígitos o correo" required autofocus></div>
+            <div class="form-group"><label for="clave">Contraseña</label>
+              <div class="password-wrap"><input id="clave" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                <button type="button" id="verClave" aria-label="Mostrar contraseña">Mostrar</button></div></div>
+            <p id="loginError" class="field-err" role="alert" aria-live="polite"></p>
+            <button class="button" id="entrar" type="submit">Continuar</button>
+          </div>
+        </form>
+      </section>
+      <section id="etapaCodigo" class="sl-oculto" aria-labelledby="codigo-title">
+        <h2 id="codigo-title">Verifica tu identidad</h2>
+        <p id="canalTexto" class="sl-subtitulo">Ingresa el código de seis dígitos.</p>
+        <p id="codigoDemo" class="sl-aviso sl-oculto"></p>
+        <form id="codigoForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group"><label for="codigo">Código de verificación</label>
+              <input id="codigo" class="sl-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required></div>
+            <p id="codigoError" class="field-err" role="alert" aria-live="polite"></p>
+            <button class="button" id="confirmar" type="submit">Verificar e ingresar</button>
+            <button class="link-btn" id="volverDatos" type="button">← Volver a mis datos</button>
+          </div>
+        </form>
+      </section>
+      <div class="auth-footer"><p class="muted">¿No tienes cuenta? <a class="text-link" href="registro-cliente.html">Regístrate como cliente</a>.</p></div>
+      <small class="demo-note">El acceso utiliza Laravel y Sanctum. Los paneles aún están en proceso de conexión con los datos reales del servidor.</small>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-wrap"><a class="brand" href="index.html">ServiLink</a><p>Plataforma de servicios · Cusco</p></div></footer>
+</body></html>

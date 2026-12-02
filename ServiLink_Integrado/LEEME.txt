@@ -1,0 +1,28 @@
+SERVILINK INTEGRADO - PROTOTIPO DE NAVEGADOR
+
+INICIO: abrir index.html con Live Server de VS Code, o usar python -m http.server 8000 dentro de esta carpeta y visitar http://localhost:8000.
+
+ACCESO ÚNICO: login.html (sin selector de roles)
+Cliente: DNI 70112233 / Cliente2026
+Trabajador: DNI 43309875 / Trabajo2026
+Administrador: admin@servilink.pe / Admin2026!
+
+FLUJO COMPLETO:
+1. Registrar cliente en registro-cliente.html (SMS y selfie son simulaciones de demostración; hay opción para omitir verificación facial de prueba).
+2. Iniciar sesión con DNI, publicar solicitud, y ver la solicitud en el panel de cliente.
+3. Desde el panel de cliente, postular como trabajador, adjuntando metadatos de documentos.
+4. Iniciar sesión como administrador y revisar/ aprobar en Solicitudes. La aprobación habilita ingreso de trabajador con EL MISMO DNI y contraseña de la cuenta de cliente.
+5. Iniciar como trabajador, enviar una propuesta a una solicitud disponible de la especialidad; volver al cliente, elegir prestador, finalizar y calificar.
+6. En el panel de trabajador, "Modo cliente" permite volver a la cuenta de cliente cuando existe.
+
+ARQUITECTURA: HTML + CSS + JS sin backend. Todas las cuentas, solicitudes y decisiones se guardan en localStorage del mismo navegador y las sesiones en sessionStorage. El correo de admin y las credenciales de demo están publicadas para TESTING; no utilizar este código como autenticación o verificación de identidad real. Los SMS, selfie, antecedentes y revisiones KYC no verifican identidad real ni suben documentos a un servidor. Los archivos de imagen del formulario se previsualizan mientras se rellena, pero solo se guardan sus nombres, no los archivos.
+
+LIMITACIONES PARA PRODUCCIÓN: implementar backend (auth con contraseñas argon2/bcrypt, roles y permisos en servidor, Base de Datos, almacenamiento seguro de documentos, envío real SMS/correo, seguridad y protección de datos personales), validaciones de servidor, protección CSRF y auditoría.
+
+ARCHIVOS IMPORTANTES:
+index.html: inicio; login.html + login.js: ingreso; auth.js: lógica compartida;
+registro-cliente.html: registro; cliente_solicitud.html + cliente-panel.js: panel del cliente;
+registro de formulario.html + registro-solicitud.js: publicar/editar solicitudes;
+pantallaregistro_trabajador.html + postulacion.js: postulación trabajador;
+trabajador.html + trabajador-panel.js: panel y propuestas;
+admin*.html + admin.js: administrador actualizado.

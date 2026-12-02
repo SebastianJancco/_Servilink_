@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel del trabajador · ServiLink</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mejoras.css"><link rel="stylesheet" href="propuestas-api.css"><script src="config.js" defer></script><script src="servilink-api.js" defer></script><script src="auth.js" defer></script><script src="trabajador-panel.js" defer></script><style>
+  .s-api-message { padding: .85rem 1rem; background:#e1f3e9; color:#164b37; border-radius:12px; margin:1rem 0; font-weight:600; }
+  .s-api-message.error { background:#fde9e4; color:#9b2d23; }
+  .s-worker-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap: .8rem; }
+  .s-worker-toolbar button { cursor:pointer; }
+</style></head><body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brand-icon"></span>ServiLink</a><nav class="primary-nav"><a href="index.html">Inicio</a><a href="trabajador.html">Mi panel</a><a href="trabajadores.html">Directorio</a><a href="cliente_solicitud.html">Modo cliente</a><a href="login.html" data-logout>Cerrar sesión</a></nav></div></header>
+<main><section class="s-top"><div class="s-panel"><button class="back-plain" data-back="index.html" type="button" style="color:white">← Volver</button><span class="badge-label">ÁREA DE TRABAJADOR</span><h1>Bienvenido, <span id="trabajadorNombre">trabajador</span></h1><p>Consulta oportunidades de tu especialidad registradas en Laravel.</p><div class="s-worker-toolbar"><div id="trabajadorApiEstado" class="s-api-message" role="status" aria-live="polite">Consultando Laravel…</div><button class="s-btn outline" id="actualizarTrabajador" type="button">Actualizar datos</button></div><div class="s-stats"><div class="s-stat"><b id="nDisponibles">0</b><span>Solicitudes disponibles</span></div><div class="s-stat"><b id="nEnviadas">0</b><span>Mis propuestas</span></div><div class="s-stat"><b id="nElegidas">0</b><span>Asignaciones (pendiente de integrar)</span></div></div></div></section>
+<div class="s-panel s-layout"><section class="s-card"><h2>Oportunidades para ti</h2><p class="s-muted">Solicitudes de tu especialidad consultadas desde el servidor.</p><div id="oportunidades"></div></section><aside><section class="s-card"><h2>Mi cuenta de trabajador</h2><p id="datosTrabajador"></p><p id="estadoTrabajador"></p><div class="s-actions"><button id="modoCliente" class="s-btn outline" type="button">Cambiar a modo cliente</button><button class="s-btn danger" data-logout type="button">Cerrar sesión</button></div></section><section class="s-card"><h2>Mis postulaciones</h2><div id="propuestasEnviadas"></div></section></aside></div></main>
+<dialog id="propuestaModal" class="s-proposal-dialog" aria-labelledby="propuestaEncabezado">
+  <form id="formNuevaPropuesta" class="s-form" novalidate>
+    <h2 id="propuestaEncabezado">Enviar propuesta</h2>
+    <p class="s-muted">Servicio: <strong id="propuestaServicio"></strong></p>
+    <label for="propuestaTexto">Mensaje al cliente (máximo 1000 caracteres)</label>
+    <textarea id="propuestaTexto" maxlength="1000" rows="5" placeholder="Explica cómo realizarías el servicio y cuándo puedes atenderlo"></textarea>
+    <label for="propuestaPrecio">Precio propuesto (S/, opcional)</label>
+    <input id="propuestaPrecio" type="number" min="0" max="99999999" step="0.01" inputmode="decimal" placeholder="Ej. 120.00">
+    <p id="propuestaMensaje" class="s-proposal-message" role="status" aria-live="polite"></p>
+    <div class="s-actions">
+      <button id="cancelarPropuesta" type="button" class="s-btn outline">Cancelar</button>
+      <button id="enviarPropuesta" type="submit" class="s-btn sun">Enviar a Laravel</button>
+    </div>
+  </form>
+</dialog>
+<footer class="site-footer"><div class="wrap footer-wrap"><a class="brand" href="index.html">ServiLink</a><p>Cusco, Perú · Panel conectado a Laravel · Propuestas reales</p></div></footer></body></html>
